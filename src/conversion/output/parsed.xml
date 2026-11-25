@@ -1748,6 +1748,21 @@
                contentWidth="1711">
          <graphic url="https://escriptorium.d4science.org/media/documents/3/83112.jpg"/>
       </surface>
+      <surface xml:id="f83121"
+               ulx="0"
+               uly="0"
+               lrx="1906"
+               lry="2431"
+               contentUlx="213"
+               contentWidth="1638">
+         <graphic url="https://escriptorium.d4science.org/media/documents/3/83121.jpg"/>
+         <zone xml:id="zone_f83121_fig1"
+               ulx="527"
+               uly="1198"
+               lrx="1529"
+               lry="1407"
+               points="527,1198 527,1351 698,1407 1529,1351 1529,1198"/>
+      </surface>
       <surface xml:id="f83130"
                ulx="0"
                uly="0"
@@ -12566,6 +12581,168 @@
                   <w>1922</w>
                   <pc type="period" float="left" force="strong">.</pc>
                </head>
+               <pb n="78" facs="83121.jpg"/>
+               <ab>
+                  <line n="1">
+                     <w>veränderte</w>
+                     <w>Gestalt</w>
+                     <w>an</w>
+                     <pc type="period" float="left" force="strong">.</pc>
+                     <w>Der</w>
+                     <w>Kreis</w>
+                     <w>ist</w>
+                     <w>kein</w>
+                     <w>Kreis</w>
+                     <w>mehr</w>
+                     <pc type="comma" float="left" force="weak">,</pc>
+                     <w>die</w>
+                     <w>Gerade</w>
+                  </line>
+                  <line n="2">
+                     <w>keine</w>
+                     <w>Gerade</w>
+                     <pc type="period" float="left" force="strong">.</pc>
+                  </line>
+               </ab>
+               <ab n="2">
+                  <line n="3">
+                     <w>Weitere</w>
+                     <w>Beispiele</w>
+                     <w>würden</w>
+                     <w>etwas</w>
+                     <w>wesentlich</w>
+                     <w>neues</w>
+                     <w>nicht</w>
+                     <w>bringen</w>
+                     <pc type="comma" float="left" force="weak">,</pc>
+                  </line>
+                  <line n="4">
+                     <w>und</w>
+                     <w>ich</w>
+                     <w>beschränke</w>
+                     <w>mich</w>
+                     <w>auf</w>
+                     <w>diese</w>
+                     <w>wenigen</w>
+                     <pc type="period" float="left" force="strong">.</pc>
+                     <w>Je</w>
+                     <w>nach</w>
+                     <w>dem</w>
+                     <w>Geiste</w>
+                  </line>
+                  <line n="5">
+                     <w>der</w>
+                     <w>werdenden</w>
+                     <w>Composition</w>
+                     <w>wähle</w>
+                     <w>ich</w>
+                     <w>nun</w>
+                     <w>von</w>
+                     <w>diesen</w>
+                     <w>typischen</w>
+                  </line>
+                  <line n="6">
+                     <w>Motiven</w>
+                     <w>das</w>
+                     <w>eine</w>
+                     <w>oder</w>
+                     <w>das</w>
+                     <w>andere</w>
+                     <pc type="comma" float="left" force="weak">,</pc>
+                     <w>und</w>
+                     <w>ich</w>
+                     <w>werde</w>
+                     <w>eine</w>
+                  </line>
+                  <line n="7">
+                     <w>Gestaltung</w>
+                     <w>des</w>
+                     <w>Kampfes</w>
+                     <w>oder</w>
+                     <w>der</w>
+                     <w>Freundschaft</w>
+                     <w>haben</w>
+                     <pc type="period" float="left" force="strong">.</pc>
+                  </line>
+               </ab>
+               <ab n="3">
+                  <line n="8">
+                     <w>Der</w>
+                     <w>Kampf</w>
+                     <w>kann</w>
+                     <w>mit</w>
+                     <w>verschiedener</w>
+                     <w>Schärfe</w>
+                     <w>geführt</w>
+                     <w>werden</w>
+                     <pc type="comma" float="left" force="weak">,</pc>
+                  </line>
+                  <line n="9">
+                     <w>die</w>
+                     <w>Freundschaft</w>
+                     <w>kann</w>
+                     <w>auf</w>
+                     <w>einseitiger</w>
+                     <w>oder</w>
+                     <w>auf</w>
+                     <w>gegenseitiger</w>
+                  </line>
+                  <line n="10">
+                     <w>Anpassung</w>
+                     <w>basieren</w>
+                     <pc type="period" float="left" force="strong">.</pc>
+                  </line>
+               </ab>
+               <ab n="4">
+                  <line n="11">
+                     <w>Noch</w>
+                     <w>beziehungsreicher</w>
+                     <w>kann</w>
+                     <w>die</w>
+                     <w>Ausdeutung</w>
+                     <w>des</w>
+                  </line>
+                  <line n="12">
+                     <w>constructiven</w>
+                     <w>1</w>
+                     <w>Vorganges</w>
+                     <w>werden</w>
+                     <pc type="comma" float="left" force="weak">,</pc>
+                     <w>wenn</w>
+                     <w>ich</w>
+                     <w>die</w>
+                     <w>Grade</w>
+                  </line>
+                  <line n="13">
+                     <w>auf</w>
+                     <w>Grund</w>
+                     <w>ihrer</w>
+                     <w>spontanen</w>
+                     <w>Aktivität</w>
+                     <w>männlich</w>
+                     <w>nenne</w>
+                     <pc type="comma" float="left" force="weak">,</pc>
+                     <w>den</w>
+                     <w>in</w>
+                     <w>sich</w>
+                  </line>
+                  <line n="14">
+                     <w>ruhenden</w>
+                     <w>Kreis</w>
+                     <w>dagegen</w>
+                     <w>als</w>
+                     <w>weiblich</w>
+                     <w>bezeichne</w>
+                     <pc type="period" float="left" force="strong">.</pc>
+                  </line>
+               </ab>
+               <figure facs="#zone_f83121_fig1" rend="block">
+                  <figDesc>
+                     <w>fig</w>
+                     <pc type="period" float="left" force="strong">.</pc>
+                     <w>12</w>
+                  </figDesc>
+               </figure>
             </div>
          </div>
          <div n="2" type="unit">
@@ -12607,6 +12784,173 @@
                   <w>Marz</w>
                   <w>1922</w>
                </head>
+               <ab n="3">
+                  <line n="1">
+                     <w>Die</w>
+                     <w>Funktion</w>
+                     <w>eines</w>
+                     <w>Bildwerkes</w>
+                     <w>ist</w>
+                     <w>die</w>
+                     <w>Art</w>
+                     <pc type="comma" float="left" force="weak">,</pc>
+                     <w>wie</w>
+                     <w>des</w>
+                     <w>Bildwerkes</w>
+                     <w>zeitlich</w>
+                  </line>
+                  <line n="2">
+                     <w>bewegter</w>
+                     <w>Aufbau</w>
+                     <w>sich</w>
+                     <w>dem</w>
+                     <w>Auge</w>
+                     <w>mitteilt</w>
+                     <pc type="comma" float="left" force="weak">,</pc>
+                     <w>und</w>
+                     <w>wie</w>
+                     <w>der</w>
+                     <w>dem</w>
+                     <w>Bildwerk</w>
+                     <w>jeweils</w>
+                     <w>eigene</w>
+                  </line>
+                  <line n="3">
+                     <w>Bewegungscharakter</w>
+                     <w>dem</w>
+                     <w>Auge</w>
+                     <w>und</w>
+                     <w>dem</w>
+                     <w>dahinter</w>
+                     <w>liegenden</w>
+                     <w>Aufnahme</w>
+                     <w>vergnügen</w>
+                  </line>
+                  <line n="4">
+                     <w>aufgezwungen</w>
+                     <w>wird</w>
+                     <pc type="period" float="left" force="strong">.</pc>
+                  </line>
+               </ab>
+               <ab n="4">
+                  <line n="5">
+                     <w>Damit</w>
+                     <w>ist</w>
+                     <w>die</w>
+                     <w>alte</w>
+                     <w>Geschichte</w>
+                     <w>vom</w>
+                     <w>Effekt</w>
+                     <w>berührt</w>
+                     <pc type="comma" float="left" force="weak">,</pc>
+                     <w>aber</w>
+                     <w>durch</w>
+                     <w>die</w>
+                     <w>Betonung</w>
+                     <w>des</w>
+                  </line>
+                  <line n="6">
+                     <w>dem</w>
+                     <w>Bildwerk</w>
+                     <w>jeweils</w>
+                     <w>eigenen</w>
+                     <w>Bewe-</w>
+                  </line>
+                  <line n="7">
+                     <w>gungscharakters</w>
+                     <w>nicht</w>
+                     <w>der</w>
+                     <w>Effekt</w>
+                     <w>überhaupt</w>
+                     <pc type="comma" float="left" force="weak">,</pc>
+                  </line>
+                  <line n="8">
+                     <w>der</w>
+                     <w>Effekt</w>
+                     <w>an</w>
+                     <w>sich</w>
+                     <pc type="comma" float="left" force="weak">,</pc>
+                     <w>sondern</w>
+                     <w>die</w>
+                     <w>jeweils</w>
+                     <w>bestimmte</w>
+                     <w>Art</w>
+                     <w>des</w>
+                     <w>Effektes</w>
+                     <pc type="period" float="left" force="strong">.</pc>
+                  </line>
+               </ab>
+               <ab n="5">
+                  <line n="9">
+                     <w>Diese</w>
+                     <w>Arten</w>
+                     <w>des</w>
+                     <w>Effektes</w>
+                     <w>ordnend</w>
+                     <w>unterscheiden</w>
+                     <pc type="comma" float="left" force="weak">,</pc>
+                     <w>heisst</w>
+                     <w>so</w>
+                     <w>viel</w>
+                     <w>als</w>
+                     <w>die</w>
+                     <w>Art</w>
+                     <w>der</w>
+                  </line>
+                  <line n="10">
+                     <w>Bildwerke</w>
+                     <w>ordnen</w>
+                     <pc type="period" float="left" force="strong">.</pc>
+                  </line>
+               </ab>
+               <ab n="6">
+                  <line n="11">
+                     <w>Wie</w>
+                     <w>wir</w>
+                     <w>letztes</w>
+                     <w>Mal</w>
+                     <w>sahen</w>
+                     <w>bewegt</w>
+                     <w>sich</w>
+                     <w>jedes</w>
+                     <w>Werk</w>
+                     <pc type="comma" float="left" force="weak">,</pc>
+                  </line>
+                  <line n="12">
+                     <w>auch</w>
+                     <w>das</w>
+                     <w>allerknappeste</w>
+                     <w>sowohl</w>
+                     <w>entstehend</w>
+                     <pc type="bracketOpen" float="right" force="inter">(</pc>
+                     <w>produktiv</w>
+                     <pc type="bracketClose" float="left" force="inter">)</pc>
+                  </line>
+                  <line n="13">
+                     <w>als</w>
+                     <w>aufgenommen</w>
+                     <pc type="bracketOpen" float="right" force="inter">(</pc>
+                     <w>receptiv</w>
+                     <pc type="bracketClose" float="left" force="inter">)</pc>
+                     <w>in</w>
+                     <w>der</w>
+                     <w>Zeit</w>
+                     <pc type="period" float="left" force="strong">.</pc>
+                     <w>Der</w>
+                     <w>Bau</w>
+                     <w>unseres</w>
+                     <w>Auges</w>
+                     <w>ist</w>
+                     <w>auf</w>
+                     <w>ein</w>
+                  </line>
+                  <line n="14">
+                     <w>zeitliches</w>
+                     <w>Abtasten</w>
+                     <w>jeder</w>
+                     <w>Gesichts-</w>
+                  </line>
+               </ab>
             </div>
          </div>
          <div n="2" type="unit">
@@ -21560,6 +21904,140 @@
                         <w>1922</w>
                         <pc type="period" float="left" force="strong">.</pc>
                      </head>
+                     <pb xml:id="klee_crit_83121" n="78" facs="83121.jpg"/>
+                     <ab>
+                        <w>veränderte</w>
+                        <w>Gestalt</w>
+                        <w>an</w>
+                        <pc type="period" float="left" force="strong">.</pc>
+                        <w>Der</w>
+                        <w>Kreis</w>
+                        <w>ist</w>
+                        <w>kein</w>
+                        <w>Kreis</w>
+                        <w>mehr</w>
+                        <pc type="comma" float="left" force="weak">,</pc>
+                        <w>die</w>
+                        <w>Gerade</w>
+                        <w>keine</w>
+                        <w>Gerade</w>
+                        <pc type="period" float="left" force="strong">.</pc>
+                     </ab>
+                     <ab n="2">
+                        <w>Weitere</w>
+                        <w>Beispiele</w>
+                        <w>würden</w>
+                        <w>etwas</w>
+                        <w>wesentlich</w>
+                        <w>neues</w>
+                        <w>nicht</w>
+                        <w>bringen</w>
+                        <pc type="comma" float="left" force="weak">,</pc>
+                        <w>und</w>
+                        <w>ich</w>
+                        <w>beschränke</w>
+                        <w>mich</w>
+                        <w>auf</w>
+                        <w>diese</w>
+                        <w>wenigen</w>
+                        <pc type="period" float="left" force="strong">.</pc>
+                        <w>Je</w>
+                        <w>nach</w>
+                        <w>dem</w>
+                        <w>Geiste</w>
+                        <w>der</w>
+                        <w>werdenden</w>
+                        <w>Composition</w>
+                        <w>wähle</w>
+                        <w>ich</w>
+                        <w>nun</w>
+                        <w>von</w>
+                        <w>diesen</w>
+                        <w>typischen</w>
+                        <w>Motiven</w>
+                        <w>das</w>
+                        <w>eine</w>
+                        <w>oder</w>
+                        <w>das</w>
+                        <w>andere</w>
+                        <pc type="comma" float="left" force="weak">,</pc>
+                        <w>und</w>
+                        <w>ich</w>
+                        <w>werde</w>
+                        <w>eine</w>
+                        <w>Gestaltung</w>
+                        <w>des</w>
+                        <w>Kampfes</w>
+                        <w>oder</w>
+                        <w>der</w>
+                        <w>Freundschaft</w>
+                        <w>haben</w>
+                        <pc type="period" float="left" force="strong">.</pc>
+                     </ab>
+                     <ab n="3">
+                        <w>Der</w>
+                        <w>Kampf</w>
+                        <w>kann</w>
+                        <w>mit</w>
+                        <w>verschiedener</w>
+                        <w>Schärfe</w>
+                        <w>geführt</w>
+                        <w>werden</w>
+                        <pc type="comma" float="left" force="weak">,</pc>
+                        <w>die</w>
+                        <w>Freundschaft</w>
+                        <w>kann</w>
+                        <w>auf</w>
+                        <w>einseitiger</w>
+                        <w>oder</w>
+                        <w>auf</w>
+                        <w>gegenseitiger</w>
+                        <w>Anpassung</w>
+                        <w>basieren</w>
+                        <pc type="period" float="left" force="strong">.</pc>
+                     </ab>
+                     <ab n="4">
+                        <w>Noch</w>
+                        <w>beziehungsreicher</w>
+                        <w>kann</w>
+                        <w>die</w>
+                        <w>Ausdeutung</w>
+                        <w>des</w>
+                        <w>constructiven</w>
+                        <w>1</w>
+                        <w>Vorganges</w>
+                        <w>werden</w>
+                        <pc type="comma" float="left" force="weak">,</pc>
+                        <w>wenn</w>
+                        <w>ich</w>
+                        <w>die</w>
+                        <w>Grade</w>
+                        <w>auf</w>
+                        <w>Grund</w>
+                        <w>ihrer</w>
+                        <w>spontanen</w>
+                        <w>Aktivität</w>
+                        <w>männlich</w>
+                        <w>nenne</w>
+                        <pc type="comma" float="left" force="weak">,</pc>
+                        <w>den</w>
+                        <w>in</w>
+                        <w>sich</w>
+                        <w>ruhenden</w>
+                        <w>Kreis</w>
+                        <w>dagegen</w>
+                        <w>als</w>
+                        <w>weiblich</w>
+                        <w>bezeichne</w>
+                        <pc type="period" float="left" force="strong">.</pc>
+                     </ab>
+                     <figure facs="#zone_f83121_fig1" rend="block">
+                        <figDesc>
+                           <w>fig</w>
+                           <pc type="period" float="left" force="strong">.</pc>
+                           <w>12</w>
+                        </figDesc>
+                     </figure>
                   </div>
                </div>
                <div n="2" type="unit">
@@ -21601,6 +22079,145 @@
                         <w>Marz</w>
                         <w>1922</w>
                      </head>
+                     <ab n="3">
+                        <w>Die</w>
+                        <w>Funktion</w>
+                        <w>eines</w>
+                        <w>Bildwerkes</w>
+                        <w>ist</w>
+                        <w>die</w>
+                        <w>Art</w>
+                        <pc type="comma" float="left" force="weak">,</pc>
+                        <w>wie</w>
+                        <w>des</w>
+                        <w>Bildwerkes</w>
+                        <w>zeitlich</w>
+                        <w>bewegter</w>
+                        <w>Aufbau</w>
+                        <w>sich</w>
+                        <w>dem</w>
+                        <w>Auge</w>
+                        <w>mitteilt</w>
+                        <pc type="comma" float="left" force="weak">,</pc>
+                        <w>und</w>
+                        <w>wie</w>
+                        <w>der</w>
+                        <w>dem</w>
+                        <w>Bildwerk</w>
+                        <w>jeweils</w>
+                        <w>eigene</w>
+                        <w>Bewegungscharakter</w>
+                        <w>dem</w>
+                        <w>Auge</w>
+                        <w>und</w>
+                        <w>dem</w>
+                        <w>dahinter</w>
+                        <w>liegenden</w>
+                        <w>Aufnahme</w>
+                        <w>vergnügen</w>
+                        <w>aufgezwungen</w>
+                        <w>wird</w>
+                        <pc type="period" float="left" force="strong">.</pc>
+                     </ab>
+                     <ab n="4">
+                        <w>Damit</w>
+                        <w>ist</w>
+                        <w>die</w>
+                        <w>alte</w>
+                        <w>Geschichte</w>
+                        <w>vom</w>
+                        <w>Effekt</w>
+                        <w>berührt</w>
+                        <pc type="comma" float="left" force="weak">,</pc>
+                        <w>aber</w>
+                        <w>durch</w>
+                        <w>die</w>
+                        <w>Betonung</w>
+                        <w>des</w>
+                        <w>dem</w>
+                        <w>Bildwerk</w>
+                        <w>jeweils</w>
+                        <w>eigenen</w>
+                        <w>Bewe-</w>
+                        <w>gungscharakters</w>
+                        <w>nicht</w>
+                        <w>der</w>
+                        <w>Effekt</w>
+                        <w>überhaupt</w>
+                        <pc type="comma" float="left" force="weak">,</pc>
+                        <w>der</w>
+                        <w>Effekt</w>
+                        <w>an</w>
+                        <w>sich</w>
+                        <pc type="comma" float="left" force="weak">,</pc>
+                        <w>sondern</w>
+                        <w>die</w>
+                        <w>jeweils</w>
+                        <w>bestimmte</w>
+                        <w>Art</w>
+                        <w>des</w>
+                        <w>Effektes</w>
+                        <pc type="period" float="left" force="strong">.</pc>
+                     </ab>
+                     <ab n="5">
+                        <w>Diese</w>
+                        <w>Arten</w>
+                        <w>des</w>
+                        <w>Effektes</w>
+                        <w>ordnend</w>
+                        <w>unterscheiden</w>
+                        <pc type="comma" float="left" force="weak">,</pc>
+                        <w>heisst</w>
+                        <w>so</w>
+                        <w>viel</w>
+                        <w>als</w>
+                        <w>die</w>
+                        <w>Art</w>
+                        <w>der</w>
+                        <w>Bildwerke</w>
+                        <w>ordnen</w>
+                        <pc type="period" float="left" force="strong">.</pc>
+                     </ab>
+                     <ab n="6">
+                        <w>Wie</w>
+                        <w>wir</w>
+                        <w>letztes</w>
+                        <w>Mal</w>
+                        <w>sahen</w>
+                        <w>bewegt</w>
+                        <w>sich</w>
+                        <w>jedes</w>
+                        <w>Werk</w>
+                        <pc type="comma" float="left" force="weak">,</pc>
+                        <w>auch</w>
+                        <w>das</w>
+                        <w>allerknappeste</w>
+                        <w>sowohl</w>
+                        <w>entstehend</w>
+                        <pc type="bracketOpen" float="right" force="inter">(</pc>
+                        <w>produktiv</w>
+                        <pc type="bracketClose" float="left" force="inter">)</pc>
+                        <w>als</w>
+                        <w>aufgenommen</w>
+                        <pc type="bracketOpen" float="right" force="inter">(</pc>
+                        <w>receptiv</w>
+                        <pc type="bracketClose" float="left" force="inter">)</pc>
+                        <w>in</w>
+                        <w>der</w>
+                        <w>Zeit</w>
+                        <pc type="period" float="left" force="strong">.</pc>
+                        <w>Der</w>
+                        <w>Bau</w>
+                        <w>unseres</w>
+                        <w>Auges</w>
+                        <w>ist</w>
+                        <w>auf</w>
+                        <w>ein</w>
+                        <w>zeitliches</w>
+                        <w>Abtasten</w>
+                        <w>jeder</w>
+                        <w>Gesichts-</w>
+                     </ab>
                   </div>
                </div>
                <div n="2" type="unit">
