@@ -1,15 +1,9 @@
-<xsl:stylesheet
-  xmlns="http://www.tei-c.org/ns/1.0"
-  xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-  xmlns:alto="http://www.loc.gov/standards/alto/ns-v4#"
-  xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  xmlns:kf="http://klee-viewer/functions"
-  xmlns:tei="http://www.tei-c.org/ns/1.0"
-  version="2.0"
-  xpath-default-namespace="http://himeros.eu/euporia"
-  exclude-result-prefixes="alto kf tei">
+<xsl:stylesheet xmlns="http://www.tei-c.org/ns/1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:alto="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:kf="http://klee-viewer/functions" version="2.0" xpath-default-namespace="http://himeros.eu/euporia" exclude-result-prefixes="alto kf tei">
 
-  <xsl:output method="xml" encoding="UTF-8" indent="yes" omit-xml-declaration="no" />
+  <xsl:output method="xml" encoding="UTF-8" indent="yes" omit-xml-declaration="no"/>
+
+  <!-- Base URI of the ALTO files; the default keeps the current local behaviour -->
+  <xsl:param name="alto-base" select="'../../../data/'"/>
 
   <xsl:strip-space elements="*"/>
   <xsl:param name="lang" select="'und'"/>
@@ -24,44 +18,33 @@
        (xsl:message), e.g.  figure #5 of 83049: block (coverage 0.18 < 0.4) -->
   <xsl:param name="debug-figures" select="false()"/>
 
-  <xsl:key name="fig-by-id"
-    match="apparatoFigureItem"
-    use="normalize-space(replace(figId, '\s+', ''))"/>
+  <xsl:key name="fig-by-id" match="apparatoFigureItem" use="normalize-space(replace(figId, '\s+', ''))"/>
 
   <!-- Glue a trailing word-break hyphen to the preceding word ("Längs -" -> "Längs-").
        Only a plain hyphen-minus preceded by a letter is touched, so numeric ranges
        such as "143 - 146" stay as they are. -->
   <xsl:function name="kf:glue-hyphen" as="xs:string">
     <xsl:param name="s" as="xs:string"/>
-    <xsl:sequence select="replace($s, '(\p{L})[\s&#160;]+-$', '$1-')"/>
+    <xsl:sequence select="replace($s, '(\p{L})[\s ]+-$', '$1-')"/>
   </xsl:function>
 
   <!-- A line that holds nothing but one bracket (figures anchored on it are ignored). -->
   <xsl:function name="kf:lone-bracket" as="xs:boolean">
     <xsl:param name="l" as="element(tei:l)"/>
     <xsl:param name="type" as="xs:string"/>
-    <xsl:sequence select="
-      count($l/tei:pc) eq 1
-      and $l/tei:pc/@type = $type
-      and empty($l/*[not(self::tei:pc or self::tei:figure)])
-      and not(normalize-space(string-join($l/text(), '')))"/>
+    <xsl:sequence select="       count($l/tei:pc) eq 1       and $l/tei:pc/@type = $type       and empty($l/*[not(self::tei:pc or self::tei:figure)])       and not(normalize-space(string-join($l/text(), '')))"/>
   </xsl:function>
 
   <!-- Lone opening-bracket lines, indexed by the next <l> in document order. -->
-  <xsl:key name="lone-open"
-    match="tei:l[kf:lone-bracket(., 'bracketOpen')]"
-    use="generate-id(following::tei:l[1])"/>
+  <xsl:key name="lone-open" match="tei:l[kf:lone-bracket(., 'bracketOpen')]" use="generate-id(following::tei:l[1])"/>
 
   <!-- the lone-bracket line itself is dropped (its n is simply skipped) -->
-  <xsl:template match="tei:l[kf:lone-bracket(., 'bracketOpen')][following::tei:l]"
-                mode="glue-bracket"/>
+  <xsl:template match="tei:l[kf:lone-bracket(., 'bracketOpen')][following::tei:l]" mode="glue-bracket"/>
 
   <!-- the next line receives the bracket, after any leading margin figures -->
-  <xsl:template match="tei:l[key('lone-open', generate-id(.), root(.))]"
-                mode="glue-bracket" priority="2">
+  <xsl:template match="tei:l[key('lone-open', generate-id(.), root(.))]" mode="glue-bracket" priority="2">
     <xsl:variable name="open" select="key('lone-open', generate-id(.), root(.))[1]"/>
-    <xsl:variable name="lead"
-      select="tei:figure[not(preceding-sibling::*[not(self::tei:figure)])]"/>
+    <xsl:variable name="lead" select="tei:figure[not(preceding-sibling::*[not(self::tei:figure)])]"/>
     <xsl:copy>
       <xsl:copy-of select="@*"/>
       <xsl:copy-of select="$open/tei:figure"/>
@@ -75,9 +58,7 @@
        otherwise the first purely numeric <seg> -->
   <xsl:function name="kf:page-number" as="xs:string">
     <xsl:param name="page" as="element()"/>
-    <xsl:sequence select="normalize-space(
-        if ($page/numbZone//num) then $page/numbZone//num[1]
-        else $page/numbZone//seg[matches(normalize-space(.), '^\d+$')][1])"/>
+    <xsl:sequence select="normalize-space(         if ($page/numbZone//num) then $page/numbZone//num[1]         else $page/numbZone//seg[matches(normalize-space(.), '^\d+$')][1])"/>
   </xsl:function>
 
   <!-- ID of the scan of a source <page> (e.g. 83056) -->
@@ -89,8 +70,7 @@
   <!-- ALTO document of a source <page>; empty sequence if the file is not available -->
   <xsl:function name="kf:alto" as="document-node()?">
     <xsl:param name="page" as="element()"/>
-    <xsl:variable name="path"
-      select="concat('../../../data/', kf:facs-id($page), '.xml')"/>
+    <xsl:variable name="path" select="concat($alto-base, kf:facs-id($page), '.xml')"/>
     <xsl:sequence select="if (doc-available($path)) then document($path) else ()"/>
   </xsl:function>
 
@@ -191,10 +171,7 @@
        proportion to the letters. 0 when the page has too few lines. -->
   <xsl:function name="kf:char-width" as="xs:double">
     <xsl:param name="altoDoc"/>
-    <xsl:variable name="ratios" select="
-      for $l in kf:column-blocks($altoDoc)//alto:TextLine,
-        $len in string-length(normalize-space(string-join($l/alto:String/@CONTENT, ' ')))
-      return if ($len ge 12) then xs:double($l/@WIDTH) div $len else ()"/>
+    <xsl:variable name="ratios" select="       for $l in kf:column-blocks($altoDoc)//alto:TextLine,         $len in string-length(normalize-space(string-join($l/alto:String/@CONTENT, ' ')))       return if ($len ge 12) then xs:double($l/@WIDTH) div $len else ()"/>
     <xsl:sequence select="if (count($ratios) ge 3) then kf:median($ratios) else 0"/>
   </xsl:function>
 
@@ -205,17 +182,7 @@
     <xsl:param name="y0" as="xs:double"/>
     <xsl:param name="y1" as="xs:double"/>
     <xsl:variable name="n" select="count($poly) idiv 2"/>
-    <xsl:variable name="xs" as="xs:double*" select="
-      for $i in 1 to $n,
-        $j in (if ($i eq $n) then 1 else $i + 1),
-        $xa in $poly[2 * $i - 1], $ya in $poly[2 * $i],
-        $xb in $poly[2 * $j - 1], $yb in $poly[2 * $j],
-        $lo in min(($ya, $yb)), $hi in max(($ya, $yb))
-      return
-        if ($hi lt $y0 or $lo gt $y1) then ()
-        else if ($ya eq $yb) then ($xa, $xb)
-        else for $y in (max(($lo, $y0)), min(($hi, $y1)))
-          return $xa + ($y - $ya) div ($yb - $ya) * ($xb - $xa)"/>
+    <xsl:variable name="xs" as="xs:double*" select="       for $i in 1 to $n,         $j in (if ($i eq $n) then 1 else $i + 1),         $xa in $poly[2 * $i - 1], $ya in $poly[2 * $i],         $xb in $poly[2 * $j - 1], $yb in $poly[2 * $j],         $lo in min(($ya, $yb)), $hi in max(($ya, $yb))       return         if ($hi lt $y0 or $lo gt $y1) then ()         else if ($ya eq $yb) then ($xa, $xb)         else for $y in (max(($lo, $y0)), min(($hi, $y1)))           return $xa + ($y - $ya) div ($yb - $ya) * ($xb - $xa)"/>
     <xsl:sequence select="if (exists($xs)) then (min($xs), max($xs)) else ()"/>
   </xsl:function>
 
@@ -257,11 +224,7 @@
     <xsl:variable name="xr" select="kf:poly-x-range($poly, $b0 + $trim, $b1 - $trim)"/>
     <xsl:variable name="lx0" select="xs:double($line/@HPOS)"/>
     <xsl:variable name="lx1" select="$lx0 + xs:double($line/@WIDTH)"/>
-    <xsl:sequence select="
-      if ($b1 - $b0 lt 0.5 * min(($lh, $fy1 - $fy0)) or empty($xr)) then 'none'
-      else if ($lx0 ge $xr[2] - $tol) then 'right'
-      else if ($lx1 le $xr[1] + $tol) then 'left'
-      else 'clash'"/>
+    <xsl:sequence select="       if ($b1 - $b0 lt 0.5 * min(($lh, $fy1 - $fy0)) or empty($xr)) then 'none'       else if ($lx0 ge $xr[2] - $tol) then 'right'       else if ($lx1 le $xr[1] + $tol) then 'left'       else 'clash'"/>
   </xsl:function>
 
   <!-- TextLines of the main text column only (margins, music, graphics excluded) -->
@@ -278,12 +241,7 @@
     <xsl:variable name="blocks" select="kf:zone-blocks($altoDoc, $label)"/>
 
     <xsl:if test="exists($blocks)">
-      <xsl:sequence select="(
-          min(for $b in $blocks return xs:double($b/@HPOS)),
-          min(for $b in $blocks return xs:double($b/@VPOS)),
-          max(for $b in $blocks return xs:double($b/@HPOS) + xs:double($b/@WIDTH)),
-          max(for $b in $blocks return xs:double($b/@VPOS) + xs:double($b/@HEIGHT))
-        )"/>
+      <xsl:sequence select="(           min(for $b in $blocks return xs:double($b/@HPOS)),           min(for $b in $blocks return xs:double($b/@VPOS)),           max(for $b in $blocks return xs:double($b/@HPOS) + xs:double($b/@WIDTH)),           max(for $b in $blocks return xs:double($b/@VPOS) + xs:double($b/@HEIGHT))         )"/>
     </xsl:if>
   </xsl:function>
 
@@ -315,21 +273,15 @@
        (without the section headings). -->
   <xsl:function name="kf:text-rows" as="xs:double*">
     <xsl:param name="altoDoc"/>
-    <xsl:variable name="skipTags"
-      select="$altoDoc//alto:OtherTag[matches(@LABEL, '^(HeadingLine|CustomLine:addition|CustomLine:textinfigure)')]/@ID"/>
+    <xsl:variable name="skipTags" select="$altoDoc//alto:OtherTag[matches(@LABEL, '^(HeadingLine|CustomLine:addition|CustomLine:textinfigure)')]/@ID"/>
     <xsl:variable name="ys" as="xs:double*">
-      <xsl:perform-sort select="
-        for $l in kf:main-lines($altoDoc)[not(kf:has-tag(., $skipTags))]
-        return kf:baseline-y($l)">
+      <xsl:perform-sort select="         for $l in kf:main-lines($altoDoc)[not(kf:has-tag(., $skipTags))]         return kf:baseline-y($l)">
         <xsl:sort select="."/>
       </xsl:perform-sort>
     </xsl:variable>
     <xsl:variable name="tol" select="0.5 * kf:median-line-height($altoDoc)"/>
-    <xsl:variable name="ends" select="
-      (0, (for $i in 2 to count($ys) return if ($ys[$i] - $ys[$i - 1] gt $tol) then $i - 1 else ()), count($ys))"/>
-    <xsl:sequence select="
-      for $r in 1 to (count($ends) - 1)
-      return avg($ys[position() gt $ends[$r] and position() le $ends[$r + 1]])"/>
+    <xsl:variable name="ends" select="       (0, (for $i in 2 to count($ys) return if ($ys[$i] - $ys[$i - 1] gt $tol) then $i - 1 else ()), count($ys))"/>
+    <xsl:sequence select="       for $r in 1 to (count($ends) - 1)       return avg($ys[position() gt $ends[$r] and position() le $ends[$r + 1]])"/>
   </xsl:function>
 
   <!-- Bounding box of paragraphism #ordinal; empty if missing -->
@@ -343,9 +295,7 @@
   <xsl:function name="kf:par-ordinals" as="xs:integer*">
     <xsl:param name="altoDoc"/>
     <xsl:variable name="all" as="xs:integer*">
-      <xsl:perform-sort select="
-        for $t in $altoDoc//alto:OtherTag[matches(@LABEL, '^GraphicZone:paragraphism#\d+$')]
-        return xs:integer(replace($t/@LABEL, '^GraphicZone:paragraphism#(\d+)$', '$1'))">
+      <xsl:perform-sort select="         for $t in $altoDoc//alto:OtherTag[matches(@LABEL, '^GraphicZone:paragraphism#\d+$')]         return xs:integer(replace($t/@LABEL, '^GraphicZone:paragraphism#(\d+)$', '$1'))">
         <xsl:sort select="."/>
       </xsl:perform-sort>
     </xsl:variable>
@@ -380,9 +330,7 @@
     <xsl:param name="b" as="xs:double*"/>
     <xsl:param name="rows" as="xs:double*"/>
     <xsl:variable name="row" select="kf:box-row($altoDoc, $b, $rows)"/>
-    <xsl:sequence select="
-      if (empty($row)) then 0
-      else ($b[2] + $b[4]) div 2 - ($rows[$row] - kf:line-middle-offset($altoDoc))"/>
+    <xsl:sequence select="       if (empty($row)) then 0       else ($b[2] + $b[4]) div 2 - ($rows[$row] - kf:line-middle-offset($altoDoc))"/>
   </xsl:function>
 
   <xsl:function name="kf:par-row" as="xs:integer?">
@@ -406,10 +354,7 @@
     <xsl:param name="row" as="xs:integer?"/>
     <xsl:param name="nRows" as="xs:integer"/>
     <xsl:param name="nLines" as="xs:integer"/>
-    <xsl:sequence select="
-      if (empty($row) or $nLines eq 0) then ()
-      else if ($nRows eq $nLines) then $row
-      else max((1, min(($nLines, xs:integer(round($row * $nLines div $nRows))))))"/>
+    <xsl:sequence select="       if (empty($row) or $nLines eq 0) then ()       else if ($nRows eq $nLines) then $row       else max((1, min(($nLines, xs:integer(round($row * $nLines div $nRows))))))"/>
   </xsl:function>
 
   <!-- Outer margin the stroke is in: 'left' or 'right' of the middle of the text column -->
@@ -417,9 +362,7 @@
     <xsl:param name="altoDoc"/>
     <xsl:param name="ordinal" as="xs:integer"/>
     <xsl:variable name="b" select="kf:par-box($altoDoc, $ordinal)"/>
-    <xsl:sequence select="
-      if (exists($b) and ($b[1] + $b[3]) div 2 ge kf:content-ulx($altoDoc) + kf:content-width($altoDoc) div 2)
-        then 'right' else 'left'"/>
+    <xsl:sequence select="       if (exists($b) and ($b[1] + $b[3]) div 2 ge kf:content-ulx($altoDoc) + kf:content-width($altoDoc) div 2)         then 'right' else 'left'"/>
   </xsl:function>
 
   <!-- A small figure that stands in the outer margin, entirely beside the text column (like the
@@ -440,13 +383,8 @@
         <xsl:variable name="x0" select="kf:content-ulx($altoDoc)"/>
         <xsl:variable name="x1" select="$x0 + kf:content-width($altoDoc)"/>
         <xsl:variable name="poly" select="kf:fig-poly($altoDoc, $ordinal)"/>
-        <xsl:variable name="clash"
-          select="kf:main-lines($altoDoc)[kf:line-side(., $poly, $b[2], $b[4], 0.5 * $chw) = 'clash']"/>
-        <xsl:sequence select="
-          if (exists($clash)) then ''
-          else if ($b[3] le $x0 + 0.5 * $chw) then 'out-left'
-          else if ($b[1] ge $x1 - 0.5 * $chw) then 'out-right'
-          else ''"/>
+        <xsl:variable name="clash" select="kf:main-lines($altoDoc)[kf:line-side(., $poly, $b[2], $b[4], 0.5 * $chw) = 'clash']"/>
+        <xsl:sequence select="           if (exists($clash)) then ''           else if ($b[3] le $x0 + 0.5 * $chw) then 'out-left'           else if ($b[1] ge $x1 - 0.5 * $chw) then 'out-right'           else ''"/>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:function>
@@ -469,19 +407,8 @@
         <xsl:variable name="y1" select="min(($ba[4], $bb[4]))"/>
         <xsl:variable name="wMin" select="min(($ba[3] - $ba[1], $bb[3] - $bb[1]))"/>
         <xsl:variable name="hMin" select="min(($ba[4] - $ba[2], $bb[4] - $bb[2]))"/>
-        <xsl:variable name="between" select="kf:main-lines($altoDoc)[
-            min((xs:double(@VPOS) + xs:double(@HEIGHT), $y1)) - max((xs:double(@VPOS), $y0))
-            ge 0.5 * min((xs:double(@HEIGHT), $y1 - $y0))
-            and xs:double(@HPOS) + xs:double(@WIDTH) div 2 gt $ba[3]
-            and xs:double(@HPOS) + xs:double(@WIDTH) div 2 lt $bb[1]]"/>
-        <xsl:sequence select="
-          $y1 - $y0 ge 0.5 * $hMin
-          and $bb[1] ge $ba[1]
-          and $ba[3] - $bb[1] le 0.4 * $wMin
-          and $bb[3] - $ba[1] le kf:content-width($altoDoc)
-          and $ba[1] ge kf:content-ulx($altoDoc) - 2 * kf:char-width($altoDoc)
-          and $bb[3] le kf:content-ulx($altoDoc) + kf:content-width($altoDoc) + 2 * kf:char-width($altoDoc)
-          and empty($between)"/>
+        <xsl:variable name="between" select="kf:main-lines($altoDoc)[             min((xs:double(@VPOS) + xs:double(@HEIGHT), $y1)) - max((xs:double(@VPOS), $y0))             ge 0.5 * min((xs:double(@HEIGHT), $y1 - $y0))             and xs:double(@HPOS) + xs:double(@WIDTH) div 2 gt $ba[3]             and xs:double(@HPOS) + xs:double(@WIDTH) div 2 lt $bb[1]]"/>
+        <xsl:sequence select="           $y1 - $y0 ge 0.5 * $hMin           and $bb[1] ge $ba[1]           and $ba[3] - $bb[1] le 0.4 * $wMin           and $bb[3] - $ba[1] le kf:content-width($altoDoc)           and $ba[1] ge kf:content-ulx($altoDoc) - 2 * kf:char-width($altoDoc)           and $bb[3] le kf:content-ulx($altoDoc) + kf:content-width($altoDoc) + 2 * kf:char-width($altoDoc)           and empty($between)"/>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:function>
@@ -536,9 +463,7 @@
               <!-- a line that only brushes the top of the drawing (its baseline lies in the upper third
                    of the figure, e.g. ascenders touching the peak of a sketch) is above it, not a clash -->
               <xsl:if test="$s ne 'none' and not($s = 'clash' and kf:baseline-y(.) le $fy0 + 0.35 * $fh)">
-                <l side="{$s}" x0="{@HPOS}" x1="{xs:double(@HPOS) + xs:double(@WIDTH)}"
-                   y0="{@VPOS}" y1="{xs:double(@VPOS) + xs:double(@HEIGHT)}"
-                   ov="{min((xs:double(@VPOS) + xs:double(@HEIGHT), $fy1)) - max((xs:double(@VPOS), $fy0))}"/>
+                <l side="{$s}" x0="{@HPOS}" x1="{xs:double(@HPOS) + xs:double(@WIDTH)}" y0="{@VPOS}" y1="{xs:double(@VPOS) + xs:double(@HEIGHT)}" ov="{min((xs:double(@VPOS) + xs:double(@HEIGHT), $fy1)) - max((xs:double(@VPOS), $fy0))}"/>
               </xsl:if>
             </xsl:for-each>
           </xsl:variable>
@@ -546,24 +471,19 @@
           <xsl:variable name="right" select="$sides[@side = 'right']"/>
           <xsl:variable name="clash" select="$sides[@side = 'clash']"/>
           <!-- share of the figure's height that has text beside it -->
-          <xsl:variable name="coverage"
-            select="min((1, sum(for $x in ($left, $right) return xs:double($x/@ov)) div $fh))"/>
+          <xsl:variable name="coverage" select="min((1, sum(for $x in ($left, $right) return xs:double($x/@ov)) div $fh))"/>
           <!-- characters spanned by figure + text beside it: must fit the narrowest column -->
           <xsl:variable name="maxChars" select="78"/>
-          <xsl:variable name="spanRight"
-            select="if (exists($right)) then max(for $x in $right return xs:double($x/@x1)) - $fx0 else 0"/>
-          <xsl:variable name="spanLeft"
-            select="if (exists($left)) then $fx1 - min(for $x in $left return xs:double($x/@x0)) else 0"/>
+          <xsl:variable name="spanRight" select="if (exists($right)) then max(for $x in $right return xs:double($x/@x1)) - $fx0 else 0"/>
+          <xsl:variable name="spanLeft" select="if (exists($left)) then $fx1 - min(for $x in $left return xs:double($x/@x0)) else 0"/>
           <!-- text that wraps only the lower part of a tall figure: it starts at or below the top of
                the figure and reaches at least the middle of it -->
           <xsl:variable name="beside" select="($left, $right)"/>
           <xsl:variable name="firstTop" select="if (exists($beside)) then min(for $x in $beside return xs:double($x/@y0)) else $fy0"/>
           <xsl:variable name="lastBottom" select="if (exists($beside)) then max(for $x in $beside return xs:double($x/@y1)) else $fy0"/>
-          <xsl:variable name="lowerWrap"
-            select="exists($beside) and $fh gt 2 * $mlh and $lastBottom ge $fy0 + 0.5 * $fh"/>
+          <xsl:variable name="lowerWrap" select="exists($beside) and $fh gt 2 * $mlh and $lastBottom ge $fy0 + 0.5 * $fh"/>
           <!-- distance from the top of the figure to the first line beside it, in em of the text -->
-          <xsl:variable name="gapEm"
-            select="if ($lowerWrap and $chw gt 0) then max((0, $firstTop - $fy0)) * 0.4 div $chw else 0"/>
+          <xsl:variable name="gapEm" select="if ($lowerWrap and $chw gt 0) then max((0, $firstTop - $fy0)) * 0.4 div $chw else 0"/>
           <xsl:variable name="cov" select="format-number($coverage, '0.00')"/>
 
           <xsl:choose>
@@ -572,8 +492,7 @@
             </xsl:when>
 
             <!-- small sign sitting in a line: the line may span it (clash) -->
-            <xsl:when test="$fh le 1.5 * $mlh and $fw le 0.15 * $cw
-              and (every $c in $clash satisfies (xs:double($c/@x0) le $fx0 and xs:double($c/@x1) ge $fx1))">
+            <xsl:when test="$fh le 1.5 * $mlh and $fw le 0.15 * $cw               and (every $c in $clash satisfies (xs:double($c/@x0) le $fx0 and xs:double($c/@x1) ge $fx1))">
               <v rend="inline" why="small sign inside a line" gap="0"/>
             </xsl:when>
 
@@ -666,16 +585,8 @@
         <xsl:variable name="box" select="kf:fig-box($altoDoc, $ordinal)"/>
         <xsl:variable name="tol" select="kf:median-line-height($altoDoc)"/>
         <!-- bottoms of the earlier figures that float -->
-        <xsl:variable name="bottoms" select="
-          for $p in $fig/preceding-sibling::graphZoneFig
-          return if (kf:fig-rend($p) = ('float-left', 'float-right', 'row-start', 'row-next'))
-            then kf:fig-box($altoDoc, kf:fig-ordinal($p))[4] else ()"/>
-        <xsl:sequence select="
-          $mine = ('float-left', 'float-right', 'row-start')
-          and exists($box) and exists($bottoms)
-          and (some $b in $bottoms satisfies $box[2] ge $b - $tol)
-          and not($mine = 'row-next')
-          and kf:fig-rend($fig/preceding-sibling::graphZoneFig[1]) ne 'row-start'"/>
+        <xsl:variable name="bottoms" select="           for $p in $fig/preceding-sibling::graphZoneFig           return if (kf:fig-rend($p) = ('float-left', 'float-right', 'row-start', 'row-next'))             then kf:fig-box($altoDoc, kf:fig-ordinal($p))[4] else ()"/>
+        <xsl:sequence select="           $mine = ('float-left', 'float-right', 'row-start')           and exists($box) and exists($bottoms)           and (some $b in $bottoms satisfies $box[2] ge $b - $tol)           and not($mine = 'row-next')           and kf:fig-rend($fig/preceding-sibling::graphZoneFig[1]) ne 'row-start'"/>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:function>
@@ -688,23 +599,15 @@
     <xsl:variable name="page" select="$fig/ancestor::page[1]"/>
     <xsl:variable name="figOrdinal" select="kf:fig-ordinal($fig)"/>
     <xsl:variable name="altoDoc" select="kf:alto($page)"/>
-    <xsl:variable name="inMargin" select="
-      if ($altoDoc and exists($page//mainZone//line[not(ancestor::sectionHeading)]) and exists(kf:text-rows($altoDoc)))
-        then kf:fig-margin($altoDoc, $figOrdinal) else ''"/>
-    <xsl:sequence select="
-      if (not($altoDoc)) then 'block'
-      else if ($inMargin != '') then $inMargin
-      else if (kf:fig-row($altoDoc, $figOrdinal) != '') then kf:fig-row($altoDoc, $figOrdinal)
-      else string(kf:fig-layout($altoDoc, $figOrdinal)/@rend)
-                    "/>
+    <xsl:variable name="inMargin" select="       if ($altoDoc and exists($page//mainZone//line[not(ancestor::sectionHeading)]) and exists(kf:text-rows($altoDoc)))         then kf:fig-margin($altoDoc, $figOrdinal) else ''"/>
+    <xsl:sequence select="       if (not($altoDoc)) then 'block'       else if ($inMargin != '') then $inMargin       else if (kf:fig-row($altoDoc, $figOrdinal) != '') then kf:fig-row($altoDoc, $figOrdinal)       else string(kf:fig-layout($altoDoc, $figOrdinal)/@rend)                     "/>
   </xsl:function>
 
   <!-- The <l> an inline figure must be attached to: the line right before it
        (or the last line of the preceding <ab>) -->
   <xsl:function name="kf:host-line" as="element()?">
     <xsl:param name="fig" as="element()"/>
-    <xsl:variable name="p"
-      select="$fig/preceding-sibling::*[not(self::tei:figure[@rend = 'inline'])][1]"/>
+    <xsl:variable name="p" select="$fig/preceding-sibling::*[not(self::tei:figure[@rend = 'inline'])][1]"/>
     <xsl:sequence select="($p/self::tei:l, $p/self::tei:ab/tei:l[last()])[1]"/>
   </xsl:function>
 
@@ -719,22 +622,35 @@
     <xsl:variable name="x1" select="max(for $b in $blocks return xs:double($b/@HPOS) + xs:double($b/@WIDTH))"/>
     <xsl:variable name="y1" select="max(for $b in $blocks return xs:double($b/@VPOS) + xs:double($b/@HEIGHT))"/>
     <zone>
-      <xsl:attribute name="xml:id"><xsl:value-of select="$zoneId"/></xsl:attribute>
-      <xsl:attribute name="ulx"><xsl:value-of select="format-number($x0, '0')"/></xsl:attribute>
-      <xsl:attribute name="uly"><xsl:value-of select="format-number($y0, '0')"/></xsl:attribute>
-      <xsl:attribute name="lrx"><xsl:value-of select="format-number($x1, '0')"/></xsl:attribute>
-      <xsl:attribute name="lry"><xsl:value-of select="format-number($y1, '0')"/></xsl:attribute>
+      <xsl:attribute name="xml:id">
+        <xsl:value-of select="$zoneId"/>
+      </xsl:attribute>
+      <xsl:attribute name="ulx">
+        <xsl:value-of select="format-number($x0, '0')"/>
+      </xsl:attribute>
+      <xsl:attribute name="uly">
+        <xsl:value-of select="format-number($y0, '0')"/>
+      </xsl:attribute>
+      <xsl:attribute name="lrx">
+        <xsl:value-of select="format-number($x1, '0')"/>
+      </xsl:attribute>
+      <xsl:attribute name="lry">
+        <xsl:value-of select="format-number($y1, '0')"/>
+      </xsl:attribute>
       <xsl:if test="exists($dy)">
-        <xsl:attribute name="dy"><xsl:value-of select="format-number($dy, '0.#')"/></xsl:attribute>
+        <xsl:attribute name="dy">
+          <xsl:value-of select="format-number($dy, '0.#')"/>
+        </xsl:attribute>
       </xsl:if>
       <xsl:attribute name="points">
         <xsl:choose>
           <xsl:when test="count($blocks) = 1">
-            <xsl:variable name="coords"
-              select="tokenize(normalize-space($blocks[1]/alto:Shape/alto:Polygon/@POINTS), '\s+')"/>
+            <xsl:variable name="coords" select="tokenize(normalize-space($blocks[1]/alto:Shape/alto:Polygon/@POINTS), '\s+')"/>
             <xsl:for-each select="1 to (count($coords) idiv 2)">
               <xsl:variable name="i" select="."/>
-              <xsl:if test="$i gt 1"><xsl:text> </xsl:text></xsl:if>
+              <xsl:if test="$i gt 1">
+                <xsl:text> </xsl:text>
+              </xsl:if>
               <xsl:value-of select="concat($coords[2 * $i - 1], ',', $coords[2 * $i])"/>
             </xsl:for-each>
           </xsl:when>
@@ -749,8 +665,7 @@
   <xsl:template match="tei:l" mode="attach-inline">
     <xsl:variable name="me" select="."/>
     <!-- figures are siblings of the <ab>, not of its last <l> -->
-    <xsl:variable name="anchor"
-      select="if (parent::tei:ab and empty(following-sibling::tei:l)) then parent::tei:ab else ."/>
+    <xsl:variable name="anchor" select="if (parent::tei:ab and empty(following-sibling::tei:l)) then parent::tei:ab else ."/>
     <xsl:copy>
       <xsl:copy-of select="@*"/>
       <xsl:apply-templates select="node()" mode="attach-inline"/>
@@ -764,14 +679,11 @@
   <!-- A line that belongs to the numbered main text -->
   <xsl:function name="kf:counted-line" as="xs:boolean">
     <xsl:param name="l" as="element(tei:l)"/>
-    <xsl:sequence select="not($l/parent::tei:label or $l/parent::tei:note
-        or $l/parent::tei:ab[@type = ('margin', 'reference')])"/>
+    <xsl:sequence select="not($l/parent::tei:label or $l/parent::tei:note         or $l/parent::tei:ab[@type = ('margin', 'reference')])"/>
   </xsl:function>
 
   <!-- Counted lines grouped by the page (<pb>) they stand on -->
-  <xsl:key name="counted-lines-by-pb"
-    match="tei:l[kf:counted-line(.)]"
-    use="generate-id(preceding::tei:pb[1])"/>
+  <xsl:key name="counted-lines-by-pb" match="tei:l[kf:counted-line(.)]" use="generate-id(preceding::tei:pb[1])"/>
 
   <!-- Wraps the runs of orphan <l> among $nodes in <ab>, then converts everything -->
   <xsl:template name="number-lines">
@@ -802,8 +714,7 @@
   <!-- Main-text line: numbered milestone, then the content of the old <l> -->
   <xsl:template match="tei:l[kf:counted-line(.)]" mode="l-to-lb">
     <xsl:variable name="me" select="."/>
-    <xsl:variable name="onPage"
-      select="key('counted-lines-by-pb', generate-id(preceding::tei:pb[1]), root(.))"/>
+    <xsl:variable name="onPage" select="key('counted-lines-by-pb', generate-id(preceding::tei:pb[1]), root(.))"/>
     <!-- Counted line: an <l> element carrying its number on the page -->
     <l n="{count($onPage[. &lt;&lt; $me]) + 1}">
       <xsl:apply-templates select="node()" mode="l-to-lb"/>
@@ -812,7 +723,9 @@
 
   <!-- Line of a heading-like / marginal / note block: plain break between lines -->
   <xsl:template match="tei:l" mode="l-to-lb">
-    <xsl:if test="preceding-sibling::tei:l"><lb/></xsl:if>
+    <xsl:if test="preceding-sibling::tei:l">
+      <lb/>
+    </xsl:if>
     <xsl:apply-templates select="node()" mode="l-to-lb"/>
   </xsl:template>
 
@@ -836,7 +749,9 @@
 
   <!-- Identity copy shared by all the tree-rewriting passes -->
   <xsl:template match="node() | @*" mode="glue-bracket attach-inline l-to-lb source-doc edition">
-    <xsl:copy><xsl:apply-templates select="@* | node()" mode="#current"/></xsl:copy>
+    <xsl:copy>
+      <xsl:apply-templates select="@* | node()" mode="#current"/>
+    </xsl:copy>
   </xsl:template>
 
   <!-- Edition copy: every <pb> gets an xml:id prefixed with the id of its edition,
@@ -886,8 +801,8 @@
   </xsl:template>
 
   <!-- Critical edition: the physical lines dissolve into the running text of their <ab>.
-     Only counted <l> reach this point (margin/note lines were already turned into <lb/>
-     by l-to-lb), so every <l> left in the numbered tree is unwrapped here. -->
+       Only counted <l> reach this point (margin/note lines were already turned into <lb/>
+       by l-to-lb), so every <l> left in the numbered tree is unwrapped here. -->
   <xsl:template match="tei:l" mode="edition">
     <xsl:apply-templates select="node()" mode="edition"/>
   </xsl:template>
@@ -911,19 +826,9 @@
 
     <xsl:variable name="orderedPages" as="element()*">
       <xsl:perform-sort select="//page">
-        <xsl:sort
-          select="
-            if (matches(kf:page-number(.), '^\d+$'))
-              then xs:integer(kf:page-number(.))
-            else 2147483647
-          "
-          data-type="number"
-          order="ascending"/>
+        <xsl:sort select="             if (matches(kf:page-number(.), '^\d+$'))               then xs:integer(kf:page-number(.))             else 2147483647           " data-type="number" order="ascending"/>
 
-        <xsl:sort
-          select="kf:facs-id(.)"
-          data-type="text"
-          order="ascending"/>
+        <xsl:sort select="kf:facs-id(.)" data-type="text" order="ascending"/>
       </xsl:perform-sort>
     </xsl:variable>
 
@@ -1013,12 +918,7 @@
         <!-- Other pages -->
         <xsl:for-each select="$orderedPages[facsimile/num]">
           <!-- Sort by page number -->
-          <xsl:sort
-            select="
-              if (matches(kf:page-number(.), '^\d+$'))
-                then xs:integer(kf:page-number(.))
-              else 999999"
-            data-type="number"/>
+          <xsl:sort select="               if (matches(kf:page-number(.), '^\d+$'))                 then xs:integer(kf:page-number(.))               else 999999" data-type="number"/>
 
           <xsl:variable name="fid" select="kf:facs-id(.)"/>
           <xsl:variable name="altoDoc" select="kf:alto(.)"/>
@@ -1027,17 +927,27 @@
           <xsl:variable name="contentWidth" select="kf:content-width($altoDoc)"/>
           <surface>
             <xsl:attribute name="xml:id">
-              <xsl:value-of select="concat('f', $fid)" />
+              <xsl:value-of select="concat('f', $fid)"/>
             </xsl:attribute>
             <xsl:attribute name="ulx">0</xsl:attribute>
             <xsl:attribute name="uly">0</xsl:attribute>
-            <xsl:attribute name="lrx"><xsl:value-of select="$altoDoc//alto:Page/@WIDTH"/></xsl:attribute>
-            <xsl:attribute name="lry"><xsl:value-of select="$altoDoc//alto:Page/@HEIGHT"/></xsl:attribute>
+            <xsl:attribute name="lrx">
+              <xsl:value-of select="$altoDoc//alto:Page/@WIDTH"/>
+            </xsl:attribute>
+            <xsl:attribute name="lry">
+              <xsl:value-of select="$altoDoc//alto:Page/@HEIGHT"/>
+            </xsl:attribute>
             <xsl:if test="$altoDoc and $contentWidth gt 0">
-              <xsl:attribute name="contentUlx"><xsl:value-of select="format-number($contentUlx, '0')"/></xsl:attribute>
-              <xsl:attribute name="contentWidth"><xsl:value-of select="format-number($contentWidth, '0')"/></xsl:attribute>
+              <xsl:attribute name="contentUlx">
+                <xsl:value-of select="format-number($contentUlx, '0')"/>
+              </xsl:attribute>
+              <xsl:attribute name="contentWidth">
+                <xsl:value-of select="format-number($contentWidth, '0')"/>
+              </xsl:attribute>
               <xsl:if test="kf:char-width($altoDoc) gt 0">
-                <xsl:attribute name="charWidth"><xsl:value-of select="format-number(kf:char-width($altoDoc), '0.##')"/></xsl:attribute>
+                <xsl:attribute name="charWidth">
+                  <xsl:value-of select="format-number(kf:char-width($altoDoc), '0.##')"/>
+                </xsl:attribute>
               </xsl:if>
             </xsl:if>
             <graphic>
@@ -1060,18 +970,14 @@
               </xsl:for-each>
               <xsl:for-each select="$altoDoc//alto:OtherTag[matches(@LABEL, '^GraphicZone:figure#\d+$')]">
                 <xsl:variable name="tagId" select="@ID"/>
-                <xsl:variable name="figOrdinal"
-                  select="xs:integer(replace(@LABEL, '^GraphicZone:figure#(\d+)$', '$1'))"/>
+                <xsl:variable name="figOrdinal" select="xs:integer(replace(@LABEL, '^GraphicZone:figure#(\d+)$', '$1'))"/>
                 <xsl:variable name="blocks" select="kf:blocks-tagged($altoDoc, $tagId)"/>
                 <xsl:if test="exists($blocks)">
                   <xsl:call-template name="alto-zone">
                     <xsl:with-param name="zoneId" select="concat('zone_f', $fid, '_fig', $figOrdinal)"/>
                     <xsl:with-param name="blocks" select="$blocks"/>
                     <!-- a figure in the outer margin hangs on a text line: offset from its middle -->
-                    <xsl:with-param name="dy" select="
-                      if (kf:fig-margin($altoDoc, $figOrdinal) != '')
-                        then kf:box-dy($altoDoc, kf:fig-box($altoDoc, $figOrdinal), kf:text-rows($altoDoc))
-                      else ()"/>
+                    <xsl:with-param name="dy" select="                       if (kf:fig-margin($altoDoc, $figOrdinal) != '')                         then kf:box-dy($altoDoc, kf:fig-box($altoDoc, $figOrdinal), kf:text-rows($altoDoc))                       else ()"/>
                   </xsl:call-template>
                 </xsl:if>
               </xsl:for-each>
@@ -1079,12 +985,10 @@
               <xsl:variable name="rows" select="kf:text-rows($altoDoc)"/>
               <xsl:for-each select="kf:par-ordinals($altoDoc)">
                 <xsl:variable name="parOrdinal" select="."/>
-                <xsl:variable name="tagId"
-                  select="$altoDoc//alto:OtherTag[@LABEL = concat('GraphicZone:paragraphism#', $parOrdinal)]/@ID"/>
+                <xsl:variable name="tagId" select="$altoDoc//alto:OtherTag[@LABEL = concat('GraphicZone:paragraphism#', $parOrdinal)]/@ID"/>
                 <xsl:call-template name="alto-zone">
                   <xsl:with-param name="zoneId" select="concat('zone_f', $fid, '_par', $parOrdinal)"/>
-                  <xsl:with-param name="blocks"
-                    select="kf:zone-blocks($altoDoc, concat('GraphicZone:paragraphism#', $parOrdinal))"/>
+                  <xsl:with-param name="blocks" select="kf:zone-blocks($altoDoc, concat('GraphicZone:paragraphism#', $parOrdinal))"/>
                   <xsl:with-param name="dy" select="kf:par-dy($altoDoc, $parOrdinal, $rows)"/>
                 </xsl:call-template>
               </xsl:for-each>
@@ -1125,7 +1029,9 @@
               <title>Beiträge zur bildnerischen Formlehre.</title>
             </titleStmt>
             <publicationStmt>
-              <p><xsl:value-of select="$lang"/></p>
+              <p>
+                <xsl:value-of select="$lang"/>
+              </p>
             </publicationStmt>
             <sourceDesc>
               <msDesc>
@@ -1156,37 +1062,16 @@
 
   <!-- Cleaning from Euporia symbols: text nodes of the editorial operations hold only the
        DSL symbols (+{, +!{ ...), so they are dropped. Shared by the default and wordpart modes. -->
-  <xsl:template match="
-    deletion/text()           |
-    replace/text()            |
-    addition/text()           |
-    subspencilAddition/text() |
-    subspencilDeletion/text() |
-    pencilAddition/text()     |
-    pencilDeletion/text()     |
-    pencil/text()             |
-    phiDel/text()             |
-    phiAdd/text()             |
-    operation/text()          |
-    substitution/text()
-                  " mode="#default wordpart" />
+  <xsl:template match="     deletion/text()           |     replace/text()            |     addition/text()           |     subspencilAddition/text() |     subspencilDeletion/text() |     pencilAddition/text()     |     pencilDeletion/text()     |     pencil/text()             |     phiDel/text()             |     phiAdd/text()             |     operation/text()          |     substitution/text()                   " mode="#default wordpart"/>
 
   <!-- Same cleaning, default mode only -->
-  <xsl:template match="
-    phiSub/text()             |
-    mrgTextZoneUp/text()      |
-    mrgTextZoneOut/text()     |
-    expl/text()               |
-    reference/text()
-                  "/>
+  <xsl:template match="     phiSub/text()             |     mrgTextZoneUp/text()      |     mrgTextZoneOut/text()     |     expl/text()               |     reference/text()                   "/>
 
   <xsl:template match="text()">
     <xsl:value-of select="."/>
   </xsl:template>
 
-  <xsl:template match="
-    apparatoFigure |
-    placeholder" />
+  <xsl:template match="     apparatoFigure |     placeholder"/>
 
   <!-- Managing punctuation -->
 
@@ -1258,9 +1143,7 @@
 
     <!-- If I want to exclude margin headings, just add "[not(@type = 'margin')]" 
          in the select below (after [local-name() = 'head']) -->
-    <xsl:variable name="headLevels"
-      select="for $h in $nodes[local-name() = 'head']
-        return xs:integer($h/@n)"/>
+    <xsl:variable name="headLevels" select="for $h in $nodes[local-name() = 'head']         return xs:integer($h/@n)"/>
 
     <xsl:choose>
       <xsl:when test="empty($headLevels)">
@@ -1272,28 +1155,25 @@
              page the NEW section starts on, not to the section that is
              ending, so it must open the new group together with that head
              (pb first, then head) rather than trail off the previous one. -->
-        <xsl:for-each-group select="$nodes"
-          group-starting-with="
-            *[local-name() = 'pb'][following-sibling::*[1]
-              [local-name() = 'head'][not(@type = 'margin')][xs:integer(@n) = $minLevel]]
-            | *[local-name() = 'head'][not(@type = 'margin')][xs:integer(@n) = $minLevel]
-            [not(preceding-sibling::*[1][local-name() = 'pb'])]">
+        <xsl:for-each-group select="$nodes" group-starting-with="             *[local-name() = 'pb'][following-sibling::*[1]               [local-name() = 'head'][not(@type = 'margin')][xs:integer(@n) = $minLevel]]             | *[local-name() = 'head'][not(@type = 'margin')][xs:integer(@n) = $minLevel]             [not(preceding-sibling::*[1][local-name() = 'pb'])]">
           <xsl:choose>
             <xsl:when test="local-name() = 'head' and not(@type = 'margin') and xs:integer(@n) = $minLevel">
-              <div n="{$minLevel}">
-                <xsl:if test="@type"><xsl:attribute name="type" select="@type"/></xsl:if>
+              <tei:div n="{$minLevel}">
+                <xsl:if test="@type">
+                  <xsl:attribute name="type" select="@type"/>
+                </xsl:if>
                 <xsl:sequence select="."/>
                 <xsl:call-template name="nest-headings">
                   <xsl:with-param name="nodes" select="current-group()[position() gt 1]"/>
                 </xsl:call-template>
-              </div>
+              </tei:div>
             </xsl:when>
             <xsl:when test="local-name() = 'pb'">
               <!-- Group starts with a pb whose very next sibling is the
                    boundary head: keep the pb as the section's own first
                    child, immediately followed by its head - both direct
                    children of the div, unwrapped. -->
-              <div n="{$minLevel}">
+              <tei:div n="{$minLevel}">
                 <xsl:if test="current-group()[2]/@type">
                   <xsl:attribute name="type" select="current-group()[2]/@type"/>
                 </xsl:if>
@@ -1302,7 +1182,7 @@
                 <xsl:call-template name="nest-headings">
                   <xsl:with-param name="nodes" select="current-group()[position() gt 2]"/>
                 </xsl:call-template>
-              </div>
+              </tei:div>
             </xsl:when>
             <xsl:otherwise>
               <!-- Content before the first boundary head at this depth (or
@@ -1329,9 +1209,7 @@
   <xsl:template match="tei:head[@type = 'unit']" mode="mark-heads">
     <xsl:copy>
       <xsl:copy-of select="@*"/>
-      <xsl:attribute name="rend"
-        select="string-join(('unit-number',
-              if (following-sibling::*[1][self::tei:div[@type = 'lesson']]) then 'same-line' else ()), ' ')"/>
+      <xsl:attribute name="rend" select="string-join(('unit-number',               if (following-sibling::*[1][self::tei:div[@type = 'lesson']]) then 'same-line' else ()), ' ')"/>
       <xsl:apply-templates select="node()" mode="mark-heads"/>
     </xsl:copy>
   </xsl:template>
@@ -1345,14 +1223,7 @@
       </xsl:attribute>
     </pb>
 
-    <xsl:apply-templates select="node()[
-        self::mainZone
-        or self::graphZoneFig
-        or self::mrgTextZoneUp
-        or self::mrgTextZoneOut
-        or self::hdLineMargin
-        or self::apparatoFigure
-      ]">
+    <xsl:apply-templates select="node()[         self::mainZone         or self::graphZoneFig         or self::mrgTextZoneUp         or self::mrgTextZoneOut         or self::hdLineMargin         or self::apparatoFigure       ]">
       <!-- margin figures of this page, computed once (read by every line: see kf:margin-marks) -->
       <xsl:with-param name="marks" select="kf:margin-marks(.)" tunnel="yes"/>
     </xsl:apply-templates>
@@ -1422,7 +1293,9 @@
     <xsl:variable name="musicOrdinal" select="count(preceding-sibling::musicZone) + 1"/>
 
     <figure type="music" facs="#zone_f{$pageNum}_music{$musicOrdinal}">
-      <head><xsl:value-of select="normalize-space(musicId)"/></head>
+      <head>
+        <xsl:value-of select="normalize-space(musicId)"/>
+      </head>
     </figure>
   </xsl:template>
 
@@ -1435,7 +1308,7 @@
   </xsl:template>
 
   <xsl:template match="text()[normalize-space(.) = '|']" mode="fig">
-    <lb />
+    <lb/>
   </xsl:template>
 
   <xsl:template match="seginfig" mode="fig">
@@ -1494,22 +1367,26 @@
   </xsl:template>
 
   <xsl:template match="addition_app" mode="fig">
-    <add><xsl:apply-templates mode="fig"/></add>
+    <add>
+      <xsl:apply-templates mode="fig"/>
+    </add>
   </xsl:template>
 
   <xsl:template match="deletion_app" mode="fig">
-    <sic><xsl:apply-templates mode="fig"/></sic>
+    <tei:sic>
+      <xsl:apply-templates mode="fig"/>
+    </tei:sic>
   </xsl:template>
 
   <xsl:template match="phiAdd_app" mode="fig">
-    <supplied><xsl:apply-templates mode="fig"/></supplied>
+    <supplied>
+      <xsl:apply-templates mode="fig"/>
+    </supplied>
   </xsl:template>
 
   <xsl:template match="underlined | underlined_app" mode="fig">
     <hi rend="underline">
-      <xsl:apply-templates
-        select="node()[not(self::text()[matches(., '^\s*_\s*$')])]"
-        mode="fig"/>
+      <xsl:apply-templates select="node()[not(self::text()[matches(., '^\s*_\s*$')])]" mode="fig"/>
     </hi>
   </xsl:template>
 
@@ -1517,19 +1394,15 @@
 
   <xsl:template match="sectionHeading">
     <xsl:variable name="level" select="string-length(translate(level, ' ', ''))"/>
-    <xsl:variable name="type"  select="lower-case(normalize-space(sectionType/seg))"/>
+    <xsl:variable name="type" select="lower-case(normalize-space(sectionType/seg))"/>
 
     <!-- First <seg> ID in document order inside <l>, only if level 1 and type is PART -->
-    <xsl:variable name="firstSegId"
-      select="if ($level = 1 and $type = 'part')
-          then generate-id((line//*[local-name()='seg'])[1])
-        else ''"/>
+    <xsl:variable name="firstSegId" select="if ($level = 1 and $type = 'part')           then generate-id((line//*[local-name()='seg'])[1])         else ''"/>
 
     <xsl:choose>
       <xsl:when test="$type = 'pause'">
         <!-- Asterisks alone: centered. Asterisk followed by text: stays on the line of the text before it -->
-        <trailer rend="{if (matches(normalize-space(string-join(line, ' ')), '^(\*\s*)+$')) then 'bold pause-center' else 'bold pause-inline'}"
-                 type="pause">
+        <trailer rend="{if (matches(normalize-space(string-join(line, ' ')), '^(\*\s*)+$')) then 'bold pause-center' else 'bold pause-inline'}" type="pause">
           <xsl:apply-templates select="line/node()">
             <xsl:with-param name="firstSegId" select="$firstSegId" tunnel="yes"/>
           </xsl:apply-templates>
@@ -1556,11 +1429,7 @@
          list these margin titles as flat, unnested entries. <label> is
          the correct TEI element for a non-sectioning caption/title and is
          never treated as a heading by TOC code. -->
-    <label
-      type="margin"
-      place="{$marginPlace}"
-      rend="margin-head margin-{$marginPlace}"
-      n="{string-length(translate(level, ' ', ''))}">
+    <label type="margin" place="{$marginPlace}" rend="margin-head margin-{$marginPlace}" n="{string-length(translate(level, ' ', ''))}">
       <xsl:apply-templates select="line"/>
     </label>
   </xsl:template>
@@ -1591,8 +1460,7 @@
       <xsl:variable name="rows" select="kf:text-rows($altoDoc)"/>
       <xsl:for-each select="kf:par-ordinals($altoDoc)">
         <xsl:variable name="parOrdinal" select="."/>
-        <xsl:variable name="target"
-          select="kf:target-line(kf:par-row($altoDoc, $parOrdinal, $rows), count($rows), $nLines)"/>
+        <xsl:variable name="target" select="kf:target-line(kf:par-row($altoDoc, $parOrdinal, $rows), count($rows), $nLines)"/>
         <xsl:if test="exists($target)">
           <mark type="par" ordinal="{$parOrdinal}" side="{kf:par-side($altoDoc, $parOrdinal)}" line="{$target}"/>
         </xsl:if>
@@ -1601,8 +1469,7 @@
         <xsl:variable name="figRend" select="kf:fig-rend(.)"/>
         <xsl:if test="starts-with($figRend, 'out-')">
           <xsl:variable name="figOrdinal" select="kf:fig-ordinal(.)"/>
-          <xsl:variable name="target"
-            select="kf:target-line(kf:box-row($altoDoc, kf:fig-box($altoDoc, $figOrdinal), $rows), count($rows), $nLines)"/>
+          <xsl:variable name="target" select="kf:target-line(kf:box-row($altoDoc, kf:fig-box($altoDoc, $figOrdinal), $rows), count($rows), $nLines)"/>
           <xsl:if test="exists($target)">
             <mark type="fig" ordinal="{$figOrdinal}" rend="{$figRend}" line="{$target}"/>
           </xsl:if>
@@ -1620,12 +1487,9 @@
     <xsl:if test="exists($marks) and ancestor::mainZone and not(ancestor::sectionHeading)">
       <xsl:variable name="page" select="ancestor::page[1]"/>
       <xsl:variable name="me" select="."/>
-      <xsl:variable name="idx"
-        select="count($page//mainZone//line[not(ancestor::sectionHeading)][. &lt;&lt; $me]) + 1"/>
+      <xsl:variable name="idx" select="count($page//mainZone//line[not(ancestor::sectionHeading)][. &lt;&lt; $me]) + 1"/>
       <xsl:for-each select="$marks[@type = 'par'][@line = $idx]">
-        <figure type="paragraphism"
-                facs="#zone_f{kf:facs-id($page)}_par{@ordinal}"
-                rend="par-{@side}"/>
+        <figure type="paragraphism" facs="#zone_f{kf:facs-id($page)}_par{@ordinal}" rend="par-{@side}"/>
       </xsl:for-each>
       <xsl:for-each select="$marks[@type = 'fig'][@line = $idx]">
         <xsl:variable name="mark" select="."/>
@@ -1658,8 +1522,7 @@
   <xsl:template match="mrgTextZoneIn | mrgTextZoneOut">
     <xsl:variable name="pageNum" select="xs:integer(kf:page-number(ancestor::page[1]))"/>
     <!-- Inner zone: opposite side of the outer one -->
-    <xsl:variable name="marginPlace"
-      select="kf:margin-place($pageNum, exists(self::mrgTextZoneIn))"/>
+    <xsl:variable name="marginPlace" select="kf:margin-place($pageNum, exists(self::mrgTextZoneIn))"/>
     <ab type="margin" place="{$marginPlace}" rend="margin-{$marginPlace}">
       <xsl:apply-templates/>
     </ab>
@@ -1671,7 +1534,7 @@
       <label>
         <xsl:apply-templates select="line[1]"/>
       </label>
-      <xsl:apply-templates select="line[position() > 1]"/>
+      <xsl:apply-templates select="line[position() &gt; 1]"/>
     </note>
   </xsl:template>
 
@@ -1710,8 +1573,7 @@
          the prefix/suffix into one word. Sometimes, though, it wraps a *sequence*
          of several complete words (a nested textSeq with more than one <seg>
          child) -->
-    <xsl:variable name="multiTextSeq"
-      select="(.//*[local-name()='textSeq'][count(*[local-name()='seg']) > 1])[1]"/>
+    <xsl:variable name="multiTextSeq" select="(.//*[local-name()='textSeq'][count(*[local-name()='seg']) &gt; 1])[1]"/>
 
     <xsl:choose>
 
@@ -1766,7 +1628,7 @@
           <xsl:if test="$firstSegId != '' and generate-id(.) = $firstSegId">
             <xsl:attribute name="rend">sans</xsl:attribute>
           </xsl:if>
-          <xsl:value-of select="kf:glue-hyphen(replace(., '^[\s&#160;]+|[\s&#160;]+$', ''))"/>
+          <xsl:value-of select="kf:glue-hyphen(replace(., '^[\s ]+|[\s ]+$', ''))"/>
         </w>
       </xsl:otherwise>
     </xsl:choose>
@@ -1782,47 +1644,67 @@
   <xsl:template match="prefix | prefix_app">
     <xsl:variable name="clean" select="normalize-space(replace(., '\^', ''))"/>
     <xsl:if test="$clean != ''">
-      <w type="prefix"><xsl:value-of select="$clean"/></w>
+      <w type="prefix">
+        <xsl:value-of select="$clean"/>
+      </w>
     </xsl:if>
   </xsl:template>
 
   <xsl:template match="suffix | suffix_app">
     <xsl:variable name="clean" select="normalize-space(replace(., '\^', ''))"/>
     <xsl:if test="$clean != ''">
-      <w type="suffix"><xsl:value-of select="$clean"/></w>
+      <w type="suffix">
+        <xsl:value-of select="$clean"/>
+      </w>
     </xsl:if>
   </xsl:template>
 
   <xsl:template match="substitution" mode="#default wordpart">
-    <choice><xsl:apply-templates mode="#current"/></choice>
+    <choice>
+      <xsl:apply-templates mode="#current"/>
+    </choice>
   </xsl:template>
 
   <xsl:template match="deletion" mode="#default wordpart">
-    <sic><xsl:apply-templates mode="#current"/></sic>
+    <tei:sic>
+      <xsl:apply-templates mode="#current"/>
+    </tei:sic>
   </xsl:template>
 
   <xsl:template match="replace" mode="#default wordpart">
-    <corr><xsl:apply-templates mode="#current"/></corr>
+    <corr>
+      <xsl:apply-templates mode="#current"/>
+    </corr>
   </xsl:template>
 
   <xsl:template match="subspencilDeletion | pencilDeletion" mode="#default wordpart">
-    <sic hand="#pencil"><xsl:apply-templates mode="#current"/></sic>
+    <tei:sic hand="#pencil">
+      <xsl:apply-templates mode="#current"/>
+    </tei:sic>
   </xsl:template>
 
   <xsl:template match="subspencilAddition | pencilAddition" mode="#default wordpart">
-    <add hand="#pencil"><xsl:apply-templates mode="#current"/></add>
+    <add hand="#pencil">
+      <xsl:apply-templates mode="#current"/>
+    </add>
   </xsl:template>
 
   <xsl:template match="pencil" mode="#default wordpart">
-    <hi hand="#pencil"><xsl:apply-templates mode="#current"/></hi>
+    <hi hand="#pencil">
+      <xsl:apply-templates mode="#current"/>
+    </hi>
   </xsl:template>
 
   <xsl:template match="addition" mode="#default wordpart">
-    <add><xsl:apply-templates mode="#current"/></add>
+    <add>
+      <xsl:apply-templates mode="#current"/>
+    </add>
   </xsl:template>
 
   <xsl:template match="phiDel" mode="#default wordpart">
-    <del rend="strikethrough"><xsl:apply-templates mode="#current"/></del>
+    <del rend="strikethrough">
+      <xsl:apply-templates mode="#current"/>
+    </del>
   </xsl:template>
 
   <xsl:template match="phiAdd" mode="#default wordpart">
@@ -1833,13 +1715,13 @@
 
   <xsl:template match="phiSub" mode="#default wordpart">
     <choice rend="phiSub">
-      <xsl:apply-templates mode="#current" />
+      <xsl:apply-templates mode="#current"/>
     </choice>
   </xsl:template>
 
   <xsl:template match="underlined | underlined_app" mode="#default wordpart">
     <hi rend="underline">
-      <xsl:apply-templates select="node()[not(self::text()[normalize-space(.) = '_'])]" mode="#current" />
+      <xsl:apply-templates select="node()[not(self::text()[normalize-space(.) = '_'])]" mode="#current"/>
     </hi>
   </xsl:template>
 
@@ -1872,7 +1754,7 @@
       <xsl:when test="*">
         <xsl:apply-templates mode="wordpart"/>
       </xsl:when>
-      <xsl:when test="$onlySegId != '' and count(../*[local-name()='seg']) > 1">
+      <xsl:when test="$onlySegId != '' and count(../*[local-name()='seg']) &gt; 1">
         <xsl:if test="generate-id(.) = $onlySegId">
           <xsl:value-of select="normalize-space(.)"/>
         </xsl:if>
