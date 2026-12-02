@@ -28,6 +28,49 @@
     <xsl:sequence select="replace($s, '(\p{L})[\s ]+-$', '$1-')"/>
   </xsl:function>
 
+    <!-- Word-break hyphen: pairs the two halves of a word split over two consecutive counted lines.
+       Pairs listed in $hard-hyphens ("first+second") keep their hyphen (true compounds). -->
+  <xsl:variable name="hard-hyphens" select="('vertical-+horizontaler')"/>
+
+  <xsl:function name="kf:hyphen-partner" as="element(tei:w)?">
+    <xsl:param name="w" as="element(tei:w)"/>
+    <xsl:variable name="line" select="$w/parent::tei:l[kf:counted-line(.)]"/>
+    <xsl:variable name="next" select="$line/following-sibling::*[1][self::tei:l]"/>
+    <xsl:variable name="first" select="($next//*[self::tei:w or self::tei:pc])[1]"/>
+    <xsl:variable name="head" select="normalize-space($w)"/>
+    <xsl:variable name="tail" select="normalize-space($first)"/>
+    <xsl:variable name="ok" select="
+          exists($line) and exists($first)
+      and empty($w/*)
+      and matches($head, '\p{L}\s?-$')
+      and empty($w/following-sibling::*[not(self::tei:figure)])
+      and $first/self::tei:w
+      and empty($first/ancestor::tei:choice)
+      and matches($tail, '^\p{Ll}')
+      and not(matches($tail, '-$'))
+      and not($tail = ('und', 'oder'))
+      and not(concat(replace($head, '\s', ''), '+', $tail) = $hard-hyphens)"/>
+    <xsl:sequence select="if ($ok) then $first else ()"/>
+  </xsl:function>
+
+  <xsl:key name="hyphen-second-half" match="tei:w[kf:hyphen-partner(.)]" use="generate-id(kf:hyphen-partner(.))"/>
+
+  <xsl:template match="tei:w[kf:hyphen-partner(.)]" mode="hyphen-part">
+    <xsl:copy>
+      <xsl:copy-of select="@*"/>
+      <xsl:attribute name="part">I</xsl:attribute>
+      <xsl:apply-templates select="node()" mode="hyphen-part"/>
+    </xsl:copy>
+  </xsl:template>
+
+  <xsl:template match="tei:w[key('hyphen-second-half', generate-id(), root(.))]" mode="hyphen-part">
+    <xsl:copy>
+      <xsl:copy-of select="@*"/>
+      <xsl:attribute name="part">F</xsl:attribute>
+      <xsl:apply-templates select="node()" mode="hyphen-part"/>
+    </xsl:copy>
+  </xsl:template>
+
   <!-- A line that holds nothing but one bracket (figures anchored on it are ignored). -->
   <xsl:function name="kf:lone-bracket" as="xs:boolean">
     <xsl:param name="l" as="element(tei:l)"/>
@@ -748,7 +791,7 @@
   </xsl:template>
 
   <!-- Identity copy shared by all the tree-rewriting passes -->
-  <xsl:template match="node() | @*" mode="glue-bracket attach-inline l-to-lb source-doc edition">
+  <xsl:template match="node() | @*" mode="glue-bracket attach-inline l-to-lb source-doc edition hyphen-part">
     <xsl:copy>
       <xsl:apply-templates select="@* | node()" mode="#current"/>
     </xsl:copy>
@@ -799,6 +842,17 @@
   <xsl:template match="tei:add[not(ancestor::tei:figure)] | tei:corr[not(ancestor::tei:figure)][not(parent::tei:choice)]" mode="edition">
     <xsl:apply-templates select="node()" mode="edition"/>
   </xsl:template>
+
+  <!-- Critical edition: the two halves of a word broken at the end of a line become one <w>
+       (hyphen dropped); the second half is absorbed by the first -->
+  <xsl:template match="tei:w[@part = 'I']" mode="edition">
+    <w>
+      <xsl:copy-of select="@* except @part"/>
+      <xsl:value-of select="replace(., '\s*-$', '')"/>
+      <xsl:apply-templates select="following::tei:w[@part = 'F'][1]/node()" mode="edition"/>
+    </w>
+  </xsl:template>
+  <xsl:template match="tei:w[@part = 'F']" mode="edition"/>
 
   <!-- Critical edition: the physical lines dissolve into the running text of their <ab>.
        Only counted <l> reach this point (margin/note lines were already turned into <lb/>
@@ -860,10 +914,15 @@
       <xsl:apply-templates select="$nested/node()" mode="mark-heads"/>
     </xsl:variable>
 
+    <!-- Word-break hyphens: mark the two halves of words split over two lines -->
+    <xsl:variable name="hyphenated">
+      <xsl:apply-templates select="$marked/node()" mode="hyphen-part"/>
+    </xsl:variable>
+
     <!-- Numbering pass: runs once, feeds all editions -->
     <xsl:variable name="numbered">
       <xsl:call-template name="number-lines">
-        <xsl:with-param name="nodes" select="$marked/node()"/>
+        <xsl:with-param name="nodes" select="$hyphenated/node()"/>
       </xsl:call-template>
     </xsl:variable>
 
@@ -1092,8 +1151,8 @@
           <xsl:when test="$char = ('…', '...')">ellipsis</xsl:when>
           <xsl:when test="$char = ('(', '[')">bracketOpen</xsl:when>
           <xsl:when test="$char = (')', ']')">bracketClose</xsl:when>
-          <xsl:when test="$char = '«'">quoteOpen</xsl:when>
-          <xsl:when test="$char = '»'">quoteClose</xsl:when>
+          <xsl:when test="$char = ('„', '‚', '»', '›')">quoteOpen</xsl:when>
+          <xsl:when test="$char = ('“', '‘', '«', '‹')">quoteClose</xsl:when>
           <xsl:when test="$char = '/'">slash</xsl:when>
           <xsl:otherwise>punct</xsl:otherwise>
         </xsl:choose>
@@ -1103,8 +1162,8 @@
       <xsl:if test="$char != '*'">
         <xsl:attribute name="float">
           <xsl:choose>
-            <xsl:when test="$char = ('.', ',', ';', ':', '!', '?', ')', ']', '»', '…', '...')">left</xsl:when>
-            <xsl:when test="$char = ('(', '[', '«')">right</xsl:when>
+            <xsl:when test="$char = ('.', ',', ';', ':', '!', '?', ')', ']', '“', '‘', '«', '‹', '…', '...')">left</xsl:when>
+            <xsl:when test="$char = ('(', '[', '„', '‚', '»', '›')">right</xsl:when>
             <xsl:otherwise>both</xsl:otherwise>
           </xsl:choose>
         </xsl:attribute>
@@ -1158,7 +1217,7 @@
         <xsl:for-each-group select="$nodes" group-starting-with="             *[local-name() = 'pb'][following-sibling::*[1]               [local-name() = 'head'][not(@type = 'margin')][xs:integer(@n) = $minLevel]]             | *[local-name() = 'head'][not(@type = 'margin')][xs:integer(@n) = $minLevel]             [not(preceding-sibling::*[1][local-name() = 'pb'])]">
           <xsl:choose>
             <xsl:when test="local-name() = 'head' and not(@type = 'margin') and xs:integer(@n) = $minLevel">
-              <tei:div n="{$minLevel}">
+              <div n="{$minLevel}">
                 <xsl:if test="@type">
                   <xsl:attribute name="type" select="@type"/>
                 </xsl:if>
@@ -1166,14 +1225,14 @@
                 <xsl:call-template name="nest-headings">
                   <xsl:with-param name="nodes" select="current-group()[position() gt 1]"/>
                 </xsl:call-template>
-              </tei:div>
+              </div>
             </xsl:when>
             <xsl:when test="local-name() = 'pb'">
               <!-- Group starts with a pb whose very next sibling is the
                    boundary head: keep the pb as the section's own first
                    child, immediately followed by its head - both direct
                    children of the div, unwrapped. -->
-              <tei:div n="{$minLevel}">
+              <div n="{$minLevel}">
                 <xsl:if test="current-group()[2]/@type">
                   <xsl:attribute name="type" select="current-group()[2]/@type"/>
                 </xsl:if>
@@ -1182,7 +1241,7 @@
                 <xsl:call-template name="nest-headings">
                   <xsl:with-param name="nodes" select="current-group()[position() gt 2]"/>
                 </xsl:call-template>
-              </tei:div>
+              </div>
             </xsl:when>
             <xsl:otherwise>
               <!-- Content before the first boundary head at this depth (or
@@ -1373,9 +1432,9 @@
   </xsl:template>
 
   <xsl:template match="deletion_app" mode="fig">
-    <tei:sic>
+    <sic>
       <xsl:apply-templates mode="fig"/>
-    </tei:sic>
+    </sic>
   </xsl:template>
 
   <xsl:template match="phiAdd_app" mode="fig">
@@ -1666,9 +1725,9 @@
   </xsl:template>
 
   <xsl:template match="deletion" mode="#default wordpart">
-    <tei:sic>
+    <sic>
       <xsl:apply-templates mode="#current"/>
-    </tei:sic>
+    </sic>
   </xsl:template>
 
   <xsl:template match="replace" mode="#default wordpart">
@@ -1678,9 +1737,9 @@
   </xsl:template>
 
   <xsl:template match="subspencilDeletion | pencilDeletion" mode="#default wordpart">
-    <tei:sic hand="#pencil">
+    <sic hand="#pencil">
       <xsl:apply-templates mode="#current"/>
-    </tei:sic>
+    </sic>
   </xsl:template>
 
   <xsl:template match="subspencilAddition | pencilAddition" mode="#default wordpart">

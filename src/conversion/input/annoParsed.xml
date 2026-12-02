@@ -3304,7 +3304,7 @@
                 <openPar>¶ </openPar>
                 <line>
                     <textSeq>
-                        <seg>Die </seg>
+                        <seg>Diese </seg>
                         <seg>Linie </seg>
                         <seg>hatte </seg>
                         <seg>etwas </seg>
@@ -3953,7 +3953,7 @@
                         <seg>dass </seg>
                         <seg>wir </seg>
                         <seg>keine </seg>
-                        <seg>Raumschrift </seg>
+                        <seg>Raum-schrift </seg>
                         <seg>haben </seg>
                         <punct>, </punct>
                         <seg>dass </seg>
@@ -4152,6 +4152,7 @@
                         <punct>? </punct>
                     </textSeq>
  </line>
+                <openPar>¶ </openPar>
                 <line>
                     <textSeq>
                         <seg>Hätte </seg>
@@ -6427,9 +6428,244 @@
                             <seg>Anmerkg </seg>
                             <punct>. </punct>
                         </textSeq>
-                    </line>] </hdLineMargin>
+                    </line>] 
+ </hdLineMargin>
+                <openPar>¶ </openPar>
+                <line>
+                    <underlined>_ <textSeq>
+                            <seg>Anmerkg </seg>
+                        </textSeq>_ </underlined>
+                    <textSeq>
+                        <punct>. </punct>
+                        <seg>Die </seg>
+                        <seg>
+                            <prefix>angeschnitten ^ </prefix>
+                            <operation>
+                                <phiAdd>+/ <textSeq>
+                                        <seg>en </seg>
+                                    </textSeq>// </phiAdd>
+                            </operation>
+                        </seg>
+                        <seg>Perspektivischen </seg>
+                        <seg>Fragen </seg>
+                        <seg>und </seg>
+                        <seg>alles </seg>
+                        <seg>was </seg>
+                        <seg>etwa </seg>
+                    </textSeq>
+ </line>
+                <line>
+                    <textSeq>
+                        <seg>sonst </seg>
+                        <seg>noch </seg>
+                        <seg>wissenswert </seg>
+                        <seg>erscheint </seg>
+                        <seg>kann </seg>
+                        <seg>mittels </seg>
+                        <seg>eines </seg>
+                        <seg>sehr </seg>
+                        <seg>einfachen </seg>
+                        <seg>Apparates </seg>
+                    </textSeq>
+ </line>
+                <line>
+                    <textSeq>
+                        <seg>nachkontrolliert </seg>
+                        <seg>oder </seg>
+                        <seg>erforscht </seg>
+                        <seg>werden </seg>
+                        <punct>. </punct>
+                        <seg>Mann </seg>
+                        <seg>bringt </seg>
+                        <seg>eine </seg>
+                        <seg>Glasscheibe </seg>
+                    </textSeq>
+ </line>
+                <line>
+                    <textSeq>
+                        <seg>in </seg>
+                        <seg>senkrechter </seg>
+                        <seg>Lage </seg>
+                        <seg>fest </seg>
+                        <seg>an </seg>
+                        <seg>und </seg>
+                        <seg>stellt </seg>
+                        <seg>sie </seg>
+                        <seg>in </seg>
+                        <seg>Augennähe </seg>
+                        <seg>vor </seg>
+                        <seg>den </seg>
+                        <seg>zu </seg>
+                    </textSeq>
+ </line>
+                <line>
+                    <textSeq>
+                        <seg>proicierenden </seg>
+                        <seg>Gegenstand </seg>
+                        <punct>. </punct>
+                        <seg>Mit </seg>
+                        <seg>einem </seg>
+                        <seg>Auge </seg>
+                        <punct>, </punct>
+                        <seg>das </seg>
+                        <seg>seinen </seg>
+                        <seg>Ort </seg>
+                        <seg>fest </seg>
+                        <seg>einzu - </seg>
+                    </textSeq>
+ </line>
+                <line>
+                    <textSeq>
+                        <seg>halten </seg>
+                    </textSeq>
+                    <operation>
+                        <addition>+{ <textSeq>
+                                <seg>hat </seg>
+                            </textSeq>} </addition>
+                    </operation>
+                    <textSeq>
+                        <seg>muss </seg>
+                        <seg>beobachtet </seg>
+                        <seg>werden </seg>
+                        <punct>. </punct>
+                        <seg>Mit </seg>
+                        <seg>Tusche </seg>
+                        <seg>oder </seg>
+                        <seg>Fettstift </seg>
+                        <seg>zeichnet </seg>
+                        <seg>man </seg>
+                        <seg>die </seg>
+                    </textSeq>
+ </line>
+                <line>
+                    <textSeq>
+                        <seg>wesentlichen </seg>
+                        <seg>Linien </seg>
+                        <seg>des </seg>
+                        <seg>Gegenstandes </seg>
+                        <seg>auf </seg>
+                        <seg>die </seg>
+                        <seg>Glasscheibe </seg>
+                        <punct>. </punct>
+                    </textSeq>
+ </line>
+            </mainZone>
+            <graphZoneFig>[FIGURE ( <figId>25 _ 2 </figId>)] 
+ </graphZoneFig>
+            <mainZone>
+                <line>
+                    <textSeq>
+                        <seg>Aufnahmen </seg>
+                        <seg>auf </seg>
+                        <seg>eine </seg>
+                        <seg>nicht </seg>
+                        <seg>senkrecht </seg>
+                        <seg>stehende </seg>
+                        <seg>Glasscheibe </seg>
+                        <seg>werden </seg>
+                        <seg>als </seg>
+                        <seg>un - </seg>
+                    </textSeq>
+ </line>
+                <line>
+                    <textSeq>
+                        <seg>richtige </seg>
+                        <seg>Zerrbilder </seg>
+                        <seg>empfunden </seg>
+                        <punct>. </punct>
+                        <seg>Ähnliche </seg>
+                        <seg>Zerrbilder </seg>
+                        <seg>liefern </seg>
+                        <seg>Photographen </seg>
+                        <punct>, </punct>
+                        <seg>die </seg>
+                    </textSeq>
+ </line>
+                <line>
+                    <textSeq>
+                        <seg>an </seg>
+                        <seg>einem </seg>
+                        <seg>perspectivisch </seg>
+                    </textSeq>
+                    <operation>
+                        <addition>+{ <textSeq>
+                                <seg>leicht </seg>
+                            </textSeq>} </addition>
+                    </operation>
+                    <textSeq>
+                        <seg>controllierbaren </seg>
+                        <seg>Gegenstand </seg>
+                        <punct>, </punct>
+                        <seg>z </seg>
+                        <punct>. </punct>
+                        <seg>B </seg>
+                        <punct>. </punct>
+                        <seg>an </seg>
+                        <seg>einem </seg>
+                        <seg>Haus </seg>
+                    </textSeq>
+ </line>
+                <line>
+                    <textSeq>
+                        <seg>hinauf </seg>
+                        <seg>photographieren </seg>
+                        <punct>. </punct>
+                    </textSeq>
+ </line>
+            </mainZone>
+            <graphZoneFig>[FIGURE ( <figId>25 _ 3 </figId>)] 
+ </graphZoneFig>
+            <mainZone>
+                <line>
+                    <textSeq>
+                        <seg>Solche </seg>
+                        <seg>Bilder </seg>
+                        <seg>sind </seg>
+                        <seg>nämlich </seg>
+                        <seg>objectiv </seg>
+                    </textSeq>
+                    <operation>
+                        <pencilAddition>+!{ <textSeq>
+                                <punct>( </punct>
+                                <seg>oder </seg>
+                                <seg>logisch </seg>
+                                <punct>) </punct>
+                            </textSeq>} </pencilAddition>
+                    </operation>
+                    <textSeq>
+                        <seg>gar </seg>
+                        <seg>nicht </seg>
+                        <seg>einmal </seg>
+                        <seg>falsch </seg>
+                        <punct>, </punct>
+                    </textSeq>
+                </line>
+            </mainZone>
+            <graphZoneFig>[FIGURE ( <figId>25 _ 4 </figId>)] </graphZoneFig>
+            <mainZone>
+                <line>
+                    <textSeq>
+                        <seg>die </seg>
+                        <seg>untern </seg>
+                        <seg>Fenster </seg>
+                    </textSeq>
+ 
+ </line>
             </mainZone>
         </page>
+        <apparatoFigure>=====
+ <apparatoFigureItem>
+                <figId>25 _ 1 </figId>: 
+ </apparatoFigureItem>
+            <apparatoFigureItem>
+                <figId>25 _ 2 </figId>: 
+ </apparatoFigureItem>
+            <apparatoFigureItem>
+                <figId>25 _ 3 </figId>: 
+ </apparatoFigureItem>
+            <apparatoFigureItem>
+                <figId>25 _ 4 </figId>: 
+ </apparatoFigureItem>===== </apparatoFigure>
     </div>
     <div n="29">
         <page>
@@ -6537,6 +6773,7 @@
                         <punct>. </punct>
                     </textSeq>
  </line>
+                <openPar>¶ </openPar>
                 <line>
                     <operation>
                         <pencil>!{ <textSeq>
@@ -6553,6 +6790,50 @@
                         <seg>Perspectivinstrument </seg>
                     </textSeq>
  </line>
+                <openPar>¶ </openPar>
+                <line>
+                    <textSeq>
+                        <seg>Hodlers </seg>
+                        <punct>„ </punct>
+                        <seg>carré </seg>
+                        <punct>“ </punct>
+                    </textSeq>
+ 
+ </line>
+                <sectionHeading>
+                    <level># # # </level>
+                    <sectionType>
+                        <seg>EXERCISE </seg>
+                    </sectionType>
+                    <line>
+                        <textSeq>
+                            <seg>5 </seg>
+                            <punct>. </punct>
+                            <seg>Dezember </seg>
+                            <punct>( </punct>
+                            <seg>Übungen </seg>
+                            <punct>) </punct>
+                        </textSeq>
+ </line>
+                </sectionHeading>
+                <line>
+                    <textSeq>
+                        <seg>Gleichgewichtsdarstellungen </seg>
+                        <seg>zeichnerisch </seg>
+                        <seg>und </seg>
+                        <seg>tonal </seg>
+                        <seg>nach </seg>
+                        <seg>Gleichgewichtsbauten </seg>
+                    </textSeq>
+ </line>
+                <line>
+                    <textSeq>
+                        <seg>in </seg>
+                        <seg>der </seg>
+                        <seg>Fläche </seg>
+                        <punct>. </punct>
+                    </textSeq>
+                </line>
             </mainZone>
         </page>
     </div>
@@ -7104,273 +7385,15 @@
                         <punct>. </punct>
                     </textSeq>
                 </line>
-                <reference>||*ref <line>
-                        <operation>
-                            <pencilAddition>+!{ <textSeq>
-                                    <punct>( </punct>
-                                    <seg>Nehmen </seg>
-                                    <punct>) </punct>
-                                </textSeq>} </pencilAddition>
-                        </operation>
-                    </line>|| 
- </reference>
-                <sectionHeading>
-                    <level># </level>
-                    <sectionType>
-                        <seg>PAUSE </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <punct>* </punct>
-                            <punct>* </punct>
-                        </textSeq>
- </line>
-                </sectionHeading>
-                <openPar>¶ </openPar>
-                <line>
-                    <textSeq>
-                        <seg>Eine </seg>
-                    </textSeq>
-                    <operation>
+                <placeholder>|| <operation>
                         <pencilAddition>+!{ <textSeq>
-                                <seg>völlig </seg>
+                                <punct>( </punct>
+                                <seg>Nehmen </seg>
+                                <punct>) </punct>
                             </textSeq>} </pencilAddition>
-                    </operation>
-                    <textSeq>
-                        <seg>räumliche </seg>
-                        <seg>Wage </seg>
-                        <seg>aber </seg>
-                        <seg>würde </seg>
-                        <seg>so </seg>
-                        <seg>aussehn </seg>
-                        <punct>: </punct>
-                    </textSeq>
- </line>
-            </mainZone>
-            <graphZoneFig>[FIGURE ( <figId>28 _ 3 </figId>)] 
- </graphZoneFig>
-            <mainZone>
-                <line>
-                    <textSeq>
-                        <seg>in </seg>
-                        <seg>diesem </seg>
-                        <seg>Falle </seg>
-                        <seg>eine </seg>
-                        <seg>räumliche </seg>
-                        <seg>Wage </seg>
-                        <seg>die </seg>
-                        <seg>auf </seg>
-                        <seg>drei </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <operation>
-                        <substitution>
-                            <deletion>–{ <textSeq>
-                                    <punct>! </punct>
-                                    <seg>Ebenen </seg>
-                                </textSeq>} </deletion>
-                            <replace>/ { <textSeq>
-                                    <seg>Achsen </seg>
-                                </textSeq>} </replace>
-                        </substitution>
-                    </operation>
-                    <textSeq>
-                        <seg>AB </seg>
-                        <punct>, </punct>
-                        <seg>CD </seg>
-                        <seg>und </seg>
-                        <seg>EF </seg>
-                        <seg>sich </seg>
-                        <seg>erstreckt </seg>
-                        <punct>. </punct>
-                        <seg>Mit </seg>
-                        <seg>dieser </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>Wage </seg>
-                        <seg>könnte </seg>
-                        <seg>man </seg>
-                        <seg>die </seg>
-                        <seg>Gewichte </seg>
-                        <seg>an </seg>
-                        <seg>den </seg>
-                        <seg>Wänden </seg>
-                        <seg>eines </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>Raumes </seg>
-                    </textSeq>
-                    <operation>
-                        <substitution>
-                            <deletion>–{ <textSeq>
-                                    <seg>ausmessen </seg>
-                                </textSeq>} </deletion>
-                            <replace>/ { <textSeq>
-                                    <seg>erwägen </seg>
-                                </textSeq>} </replace>
-                        </substitution>
-                    </operation>
-                    <textSeq>
-                        <punct>, </punct>
-                        <seg>der </seg>
-                        <seg>sich </seg>
-                        <seg>über </seg>
-                        <seg>einem </seg>
-                    </textSeq>
-                    <operation>
-                        <deletion>–{ <textSeq>
-                                <seg>Dreieck </seg>
-                            </textSeq>} </deletion>
-                    </operation>
-                    <operation>
-                        <substitution>
-                            <pencilDeletion>–!{ <textSeq>
-                                    <seg>Sechs </seg>
-                                </textSeq>} </pencilDeletion>
-                            <replace>/ { <textSeq>
-                                    <seg>Sechseck </seg>
-                                </textSeq>} </replace>
-                        </substitution>
-                    </operation>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>aufbaut </seg>
-                        <punct>. </punct>
-                        <punct>( </punct>
-                        <seg>fig </seg>
-                        <seg>6 </seg>
-                        <punct>. </punct>
-                        <punct>) </punct>
-                    </textSeq>
- </line>
-            </mainZone>
-            <graphZoneFig>[FIGURE ( <figId>28 _ 4 </figId>)] </graphZoneFig>
-            <mainZone>
-                <reference>||*ref <line>
-                        <operation>
-                            <pencilAddition>+!{ <textSeq>
-                                    <punct>* </punct>
-                                    <seg>Nehmen </seg>
-                                    <seg>wir </seg>
-                                    <seg>an </seg>
-                                    <punct>, </punct>
-                                    <seg>die </seg>
-                                    <seg>eine </seg>
-                                    <seg>Fläche </seg>
-                                    <seg>sei </seg>
-                                    <seg>nun </seg>
-                                    <seg>richtig </seg>
-                                    <seg>erwogen </seg>
-                                </textSeq>} </pencilAddition>
-                        </operation>
- </line>
-                    <line>
-                        <operation>
-                            <pencilAddition>+!{ <textSeq>
-                                    <seg>dann </seg>
-                                    <seg>können </seg>
-                                    <seg>wir </seg>
-                                    <seg>die </seg>
-                                    <seg>Wage </seg>
-                                    <seg>in </seg>
-                                    <seg>eine </seg>
-                                    <seg>neue </seg>
-                                    <seg>Lage </seg>
-                                    <seg>bringen </seg>
-                                    <seg>und </seg>
-                                    <seg>gegen </seg>
-                                </textSeq>} </pencilAddition>
-                        </operation>
- </line>
-                    <line>
-                        <operation>
-                            <pencilAddition>+!{ <textSeq>
-                                    <seg>die </seg>
-                                    <seg>eine </seg>
-                                    <seg>Fläche </seg>
-                                    <seg>
-                                        <prefix>ein ^ </prefix>
-                                        <operation>
-                                            <phiAdd>+/ <textSeq>
-                                                    <seg>e </seg>
-                                                </textSeq>// </phiAdd>
-                                        </operation>
-                                    </seg>
-                                    <seg>zweite </seg>
-                                    <punct>, </punct>
-                                    <seg>gegenüberliegende </seg>
-                                    <seg>abwägen </seg>
-                                </textSeq>} </pencilAddition>
-                        </operation>
-                        <textSeq>
-                            <punct>. </punct>
-                            <punct>( </punct>
-                            <seg>eine </seg>
-                            <seg>völlig </seg>
-                            <punct>... </punct>
-                            <seg>etc </seg>
-                            <punct>) </punct>
-                        </textSeq>
-                    </line>|| 
- 
- </reference>
+                    </operation>|| </placeholder>
             </mainZone>
         </page>
-        <apparatoFigure>=====
- <apparatoFigureItem>
-                <figId>28 _ 1 </figId>: <label>[ <labeltext>
-                        <line_app>
-                            <textSeqinfig>
-                                <seginfig>fig </seginfig>
-                            </textSeqinfig>
-                        </line_app>
-                        <refSeries>
-                            <refItem>3 </refItem>
-                        </refSeries>
-                    </labeltext>] </label>
- </apparatoFigureItem>
-            <apparatoFigureItem>
-                <figId>28 _ 2 </figId>: <label>[ <labeltext>
-                        <line_app>
-                            <textSeqinfig>
-                                <seginfig>fig </seginfig>
-                            </textSeqinfig>
-                        </line_app>
-                        <refSeries>
-                            <refItem>3a </refItem>
-                        </refSeries>
-                    </labeltext>] </label>
- </apparatoFigureItem>
-            <apparatoFigureItem>
-                <figId>28 _ 3 </figId>: <label>[ <labeltext>
-                        <line_app>
-                            <textSeqinfig>
-                                <seginfig>fig </seginfig>
-                            </textSeqinfig>
-                        </line_app>
-                        <refSeries>
-                            <refItem>5 </refItem>
-                        </refSeries>
-                    </labeltext>] </label>
- </apparatoFigureItem>
-            <apparatoFigureItem>
-                <figId>28 _ 4 </figId>: <label>[ <labeltext>
-                        <line_app>
-                            <textSeqinfig>
-                                <seginfig>fig </seginfig>
-                            </textSeqinfig>
-                        </line_app>
-                        <refSeries>
-                            <refItem>4 </refItem>
-                        </refSeries>
-                    </labeltext>] </label>
- </apparatoFigureItem>===== </apparatoFigure>
     </div>
     <div n="32">
         <page>
@@ -10980,6 +11003,7 @@
                     </sectionType>
                     <line>
                         <textSeq>
+                            <punct>: </punct>
                             <seg>9 </seg>
                             <punct>. </punct>
                             <seg>Januar </seg>
@@ -13893,8 +13917,8 @@
                                         <seg>n </seg>
                                     </textSeq>// </phiAdd>
                             </operation>
-                            <suffix>^ nte </suffix>
                         </seg>
+                        <seg>nte </seg>
                         <seg>auch </seg>
                         <seg>einmal </seg>
                         <seg>eine </seg>
@@ -14296,7 +14320,7 @@
  </numbZone>
             <mainZone>
                 <sectionHeading>
-                    <level># # </level>
+                    <level># # # </level>
                     <sectionType>
                         <seg>UNIT </seg>
                     </sectionType>
@@ -15272,28 +15296,9 @@
         <page>
             <facsimile>[fac <num>83103 </num>] 
  </facsimile>
-            <numbZone>[[ <textSeq>
-                    <seg>60 </seg>
-                    <punct>. </punct>
-                </textSeq>] ] 
- 
+            <numbZone>[[ <num>60 </num>] ] 
  </numbZone>
             <mainZone>
-                <openPar>¶ </openPar>
-                <line>
-                    <textSeq>
-                        <seg>die </seg>
-                        <seg>sich </seg>
-                        <seg>repetitionslos </seg>
-                        <seg>von </seg>
-                        <seg>einander </seg>
-                        <seg>unterscheiden </seg>
-                        <punct>. </punct>
-                        <seg>Wo </seg>
-                        <seg>sie </seg>
-                    </textSeq>
- 
- </line>
                 <line>
                     <operation>
                         <pencilAddition>+!{ <textSeq>
@@ -15326,6 +15331,13 @@
                                 <punct>" </punct>
                             </textSeq>} </pencilAddition>
                     </operation>
+ </line>
+                <line>
+                    <textSeq>
+                        <seg>TESTO </seg>
+                        <seg>DI </seg>
+                        <seg>PROVA </seg>
+                    </textSeq>
  
  </line>
             </mainZone>
@@ -15572,816 +15584,20 @@
             </mainZone>
         </page>
     </div>
-<div n="72">
+<div n="114">
         <page>
-            <facsimile>[fac <num>83112 </num>] 
+            <facsimile>[fac <num>83154 </num>] 
  </facsimile>
-            <numbZone>[[ <textSeq>
-                    <seg>69 </seg>
-                    <punct>. </punct>
-                </textSeq>] ] 
- 
+            <numbZone>[[ <num>111 </num>] ] 
  </numbZone>
-            <mainZone>
-                <sectionHeading>
-                    <level># </level>
-                    <sectionType>
-                        <seg>PAUSE </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <punct>* </punct>
-                        </textSeq>
- 
- </line>
-                </sectionHeading>
-                <sectionHeading>
-                    <level># # </level>
-                    <sectionType>
-                        <seg>UNIT </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <seg>6 </seg>
-                            <punct>. </punct>
-                        </textSeq>
- </line>
-                </sectionHeading>
-                <sectionHeading>
-                    <level># # # </level>
-                    <sectionType>
-                        <seg>LESSON </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <seg>Montag </seg>
-                            <seg>deu </seg>
-                            <seg>13 </seg>
-                            <punct>. </punct>
-                            <seg>Februar </seg>
-                            <seg>1922 </seg>
-                            <punct>. </punct>
-                        </textSeq>
-                    </line>
-                </sectionHeading>
-            </mainZone>
         </page>
-    </div>
-    <div n="90">
-        <page>
-            <facsimile>[fac <num>83130 </num>] 
- </facsimile>
-            <numbZone>[[ <num>87 </num>] ] 
- 
- </numbZone>
-            <mainZone>
-                <sectionHeading>
-                    <level># # </level>
-                    <sectionType>
-                        <seg>UNIT </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <seg>7 </seg>
-                            <punct>. </punct>
-                        </textSeq>
- </line>
-                </sectionHeading>
-                <sectionHeading>
-                    <level># # # </level>
-                    <sectionType>
-                        <seg>LESSON </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <seg>Montag </seg>
-                            <seg>den </seg>
-                            <seg>17 </seg>
-                            <punct>. </punct>
-                        </textSeq>
-                        <operation>
-                            <substitution>
-                                <deletion>-{ <textSeq>
-                                        <seg>Januar </seg>
-                                    </textSeq>} </deletion>
-                                <replace>/ { <textSeq>
-                                        <seg>Februar </seg>
-                                    </textSeq>} </replace>
-                            </substitution>
-                        </operation>
-                        <textSeq>
-                            <seg>1922 </seg>
-                        </textSeq>
-                    </line>
-                </sectionHeading>
-            </mainZone>
-        </page>
-    </div>
-    <div n="108">
-        <page>
-            <facsimile>[fac <num>83148 </num>] 
- </facsimile>
-            <numbZone>[[ <num>105 </num>] ] 
- 
- </numbZone>
-            <mainZone>
-                <sectionHeading>
-                    <level># # </level>
-                    <sectionType>
-                        <seg>UNIT </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <seg>8 </seg>
-                            <punct>. </punct>
-                        </textSeq>
- </line>
-                </sectionHeading>
-                <sectionHeading>
-                    <level># # # </level>
-                    <sectionType>
-                        <seg>LESSON </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <seg>Montag </seg>
-                            <seg>den </seg>
-                            <seg>20 </seg>
-                            <punct>. </punct>
-                            <seg>Marz </seg>
-                            <seg>1922 </seg>
-                        </textSeq>
- 
- </line>
-                </sectionHeading>
-                <openPar>¶ </openPar>
-                <line>
-                    <textSeq>
-                        <seg>Die </seg>
-                        <seg>Funktion </seg>
-                        <seg>eines </seg>
-                        <seg>Bildwerkes </seg>
-                        <seg>ist </seg>
-                        <seg>die </seg>
-                        <seg>Art </seg>
-                        <punct>, </punct>
-                        <seg>wie </seg>
-                        <seg>des </seg>
-                        <seg>Bildwerkes </seg>
-                        <seg>zeitlich </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>bewegter </seg>
-                        <seg>Aufbau </seg>
-                        <seg>sich </seg>
-                        <seg>dem </seg>
-                        <seg>Auge </seg>
-                        <seg>mitteilt </seg>
-                        <punct>, </punct>
-                        <seg>und </seg>
-                        <seg>wie </seg>
-                        <seg>der </seg>
-                        <seg>dem </seg>
-                        <seg>Bildwerk </seg>
-                        <seg>jeweils </seg>
-                        <seg>eigene </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>Bewegungscharakter </seg>
-                        <seg>dem </seg>
-                        <seg>Auge </seg>
-                        <seg>und </seg>
-                        <seg>dem </seg>
-                        <seg>dahinter </seg>
-                        <seg>liegenden </seg>
-                        <seg>Aufnahme </seg>
-                        <seg>vergnügen </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>aufgezwungen </seg>
-                        <seg>wird </seg>
-                        <punct>. </punct>
-                    </textSeq>
- 
- </line>
-                <openPar>¶ </openPar>
-                <line>
-                    <textSeq>
-                        <seg>Damit </seg>
-                        <seg>ist </seg>
-                        <seg>die </seg>
-                        <seg>alte </seg>
-                        <seg>Geschichte </seg>
-                        <seg>vom </seg>
-                        <seg>Effekt </seg>
-                        <seg>berührt </seg>
-                        <punct>, </punct>
-                        <seg>aber </seg>
-                        <seg>durch </seg>
-                        <seg>die </seg>
-                        <seg>Betonung </seg>
-                        <seg>des </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>dem </seg>
-                        <seg>Bildwerk </seg>
-                        <seg>jeweils </seg>
-                        <seg>eigenen </seg>
-                        <seg>Bewe - </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>gungscharakters </seg>
-                        <seg>nicht </seg>
-                        <seg>der </seg>
-                        <seg>Effekt </seg>
-                        <seg>überhaupt </seg>
-                        <punct>, </punct>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>der </seg>
-                        <seg>Effekt </seg>
-                        <seg>an </seg>
-                        <seg>sich </seg>
-                        <punct>, </punct>
-                        <seg>sondern </seg>
-                        <seg>die </seg>
-                        <seg>jeweils </seg>
-                        <seg>bestimmte </seg>
-                        <seg>Art </seg>
-                        <seg>des </seg>
-                        <seg>Effektes </seg>
-                        <punct>. </punct>
-                    </textSeq>
- 
- </line>
-                <openPar>¶ </openPar>
-                <line>
-                    <textSeq>
-                        <seg>Diese </seg>
-                        <seg>Arten </seg>
-                        <seg>des </seg>
-                        <seg>Effektes </seg>
-                        <seg>ordnend </seg>
-                        <seg>unterscheiden </seg>
-                        <punct>, </punct>
-                        <seg>heisst </seg>
-                        <seg>so </seg>
-                        <seg>viel </seg>
-                        <seg>als </seg>
-                        <seg>die </seg>
-                        <seg>Art </seg>
-                        <seg>der </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>Bildwerke </seg>
-                        <seg>ordnen </seg>
-                        <punct>. </punct>
-                    </textSeq>
- 
- </line>
-                <openPar>¶ </openPar>
-                <line>
-                    <textSeq>
-                        <seg>Wie </seg>
-                        <seg>wir </seg>
-                        <seg>letztes </seg>
-                        <seg>Mal </seg>
-                        <seg>sahen </seg>
-                        <seg>bewegt </seg>
-                        <seg>sich </seg>
-                        <seg>jedes </seg>
-                        <seg>Werk </seg>
-                        <punct>, </punct>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>auch </seg>
-                        <seg>das </seg>
-                        <seg>allerknappeste </seg>
-                        <seg>sowohl </seg>
-                        <seg>entstehend </seg>
-                        <punct>( </punct>
-                        <seg>produktiv </seg>
-                        <punct>) </punct>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>als </seg>
-                        <seg>aufgenommen </seg>
-                        <punct>( </punct>
-                        <seg>receptiv </seg>
-                        <punct>) </punct>
-                        <seg>in </seg>
-                        <seg>der </seg>
-                        <seg>Zeit </seg>
-                        <punct>. </punct>
-                        <seg>Der </seg>
-                        <seg>Bau </seg>
-                        <seg>unseres </seg>
-                        <seg>Auges </seg>
-                        <seg>ist </seg>
-                        <seg>auf </seg>
-                        <seg>ein </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>zeitliches </seg>
-                        <seg>Abtasten </seg>
-                        <seg>jeder </seg>
-                        <seg>Gesichts - </seg>
-                    </textSeq>
- </line>
-            </mainZone>
-        </page>
-    </div>
-    <div n="126">
-        <page>
-            <facsimile>[fac <num>83166 </num>] 
- </facsimile>
-            <numbZone>[[ <num>123 </num>] ] 
- 
- </numbZone>
-            <mainZone>
-                <sectionHeading>
-                    <level># # </level>
-                    <sectionType>
-                        <seg>UNIT </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <seg>9 </seg>
-                            <punct>. </punct>
-                        </textSeq>
- </line>
-                </sectionHeading>
-                <sectionHeading>
-                    <level># # # </level>
-                    <sectionType>
-                        <seg>LESSON </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <seg>Montag </seg>
-                            <seg>den </seg>
-                            <seg>3 </seg>
-                            <punct>. </punct>
-                            <seg>Avril </seg>
-                            <seg>1922 </seg>
-                            <punct>. </punct>
-                        </textSeq>
-                    </line>
-                </sectionHeading>
-            </mainZone>
-        </page>
-    </div>
-    <div n="156">
-        <page>
-            <facsimile>[fac <num>83196 </num>] 
- </facsimile>
-            <numbZone>[[ <num>153 </num>] ] 
- 
- </numbZone>
-            <mainZone>
-                <sectionHeading>
-                    <level># </level>
-                    <sectionType>
-                        <seg>PART </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <seg>C </seg>
-                            <seg>Vorträge </seg>
-                            <seg>im </seg>
-                            <seg>Wintersemester </seg>
-                            <seg>1922 </seg>
-                            <punct>/ </punct>
-                            <seg>23 </seg>
-                        </textSeq>
- 
- </line>
-                </sectionHeading>
-                <sectionHeading>
-                    <level># # </level>
-                    <sectionType>
-                        <seg>UNIT </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <seg>10 </seg>
-                            <punct>. </punct>
-                        </textSeq>
- </line>
-                </sectionHeading>
-                <sectionHeading>
-                    <level># # # </level>
-                    <sectionType>
-                        <seg>LESSON </seg>
-                    </sectionType>
-                    <line>
-                        <operation>
-                            <substitution>
-                                <deletion>-{ <textSeq>
-                                        <seg>Mitnoch </seg>
-                                    </textSeq>} </deletion>
-                                <replace>/ { <textSeq>
-                                        <seg>Dienstag </seg>
-                                    </textSeq>} </replace>
-                            </substitution>
-                        </operation>
-                        <textSeq>
-                            <seg>deu </seg>
-                        </textSeq>
-                        <operation>
-                            <substitution>
-                                <deletion>-{ <textSeq>
-                                        <seg>29 </seg>
-                                        <punct>. </punct>
-                                    </textSeq>} </deletion>
-                                <replace>/ { <textSeq>
-                                        <seg>28 </seg>
-                                        <punct>. </punct>
-                                    </textSeq>} </replace>
-                            </substitution>
-                        </operation>
-                        <textSeq>
-                            <seg>November </seg>
-                            <seg>1922 </seg>
-                            <punct>. </punct>
-                        </textSeq>
-                    </line>
-                </sectionHeading>
-            </mainZone>
-        </page>
-    </div>
-    <div n="175">
-        <page>
-            <facsimile>[fac <num>83215 </num>] 
- </facsimile>
-            <numbZone>[[ <num>172 </num>] ] 
- 
- 
- </numbZone>
-            <mainZone>
-                <sectionHeading>
-                    <level># # </level>
-                    <sectionType>
-                        <seg>UNIT </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <seg>11 </seg>
-                            <punct>. </punct>
-                        </textSeq>
- </line>
-                </sectionHeading>
-                <sectionHeading>
-                    <level># # # </level>
-                    <sectionType>
-                        <seg>LESSON </seg>
-                    </sectionType>
-                    <line>
-                        <textSeq>
-                            <seg>Dienstag </seg>
-                            <seg>deu </seg>
-                            <seg>19 </seg>
-                            <punct>. </punct>
-                            <seg>Dez </seg>
-                            <punct>. </punct>
-                            <seg>22 </seg>
-                            <punct>. </punct>
-                        </textSeq>
-                    </line>
-                </sectionHeading>
-            </mainZone>
-        </page>
-    </div>
-    <div n="81">
-        <page>
-            <facsimile>[fac <num>83121 </num>] 
- </facsimile>
-            <numbZone>[[ <num>78 </num>] ] 
- 
- 
- </numbZone>
-            <mainZone>
-                <line>
-                    <textSeq>
-                        <seg>veränderte </seg>
-                        <seg>Gestalt </seg>
-                        <seg>an </seg>
-                        <punct>. </punct>
-                        <seg>Der </seg>
-                        <seg>Kreis </seg>
-                        <seg>ist </seg>
-                        <seg>kein </seg>
-                        <seg>Kreis </seg>
-                        <seg>mehr </seg>
-                        <punct>, </punct>
-                        <seg>die </seg>
-                        <seg>Gerade </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>keine </seg>
-                        <seg>Gerade </seg>
-                        <punct>. </punct>
-                    </textSeq>
- </line>
-                <openPar>¶ </openPar>
-                <line>
-                    <textSeq>
-                        <seg>Weitere </seg>
-                        <seg>Beispiele </seg>
-                        <seg>würden </seg>
-                        <seg>etwas </seg>
-                        <seg>wesentlich </seg>
-                        <seg>neues </seg>
-                        <seg>nicht </seg>
-                        <seg>bringen </seg>
-                        <punct>, </punct>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>und </seg>
-                        <seg>ich </seg>
-                        <seg>beschränke </seg>
-                        <seg>mich </seg>
-                        <seg>auf </seg>
-                        <seg>diese </seg>
-                        <seg>wenigen </seg>
-                        <punct>. </punct>
-                        <seg>Je </seg>
-                        <seg>nach </seg>
-                        <seg>dem </seg>
-                        <seg>Geiste </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>der </seg>
-                        <seg>werdenden </seg>
-                        <seg>Composition </seg>
-                        <seg>wähle </seg>
-                        <seg>ich </seg>
-                        <seg>nun </seg>
-                        <seg>von </seg>
-                        <seg>diesen </seg>
-                        <seg>typischen </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>Motiven </seg>
-                        <seg>das </seg>
-                        <seg>eine </seg>
-                        <seg>oder </seg>
-                        <seg>das </seg>
-                        <seg>andere </seg>
-                        <punct>, </punct>
-                        <seg>und </seg>
-                        <seg>ich </seg>
-                        <seg>werde </seg>
-                        <seg>eine </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>Gestaltung </seg>
-                        <seg>des </seg>
-                        <seg>Kampfes </seg>
-                        <seg>oder </seg>
-                        <seg>der </seg>
-                        <seg>Freundschaft </seg>
-                        <seg>haben </seg>
-                        <punct>. </punct>
-                    </textSeq>
- </line>
-                <openPar>¶ </openPar>
-                <line>
-                    <textSeq>
-                        <seg>Der </seg>
-                        <seg>Kampf </seg>
-                        <seg>kann </seg>
-                        <seg>mit </seg>
-                        <seg>verschiedener </seg>
-                        <seg>Schärfe </seg>
-                        <seg>geführt </seg>
-                        <seg>werden </seg>
-                        <punct>, </punct>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>die </seg>
-                        <seg>Freundschaft </seg>
-                        <seg>kann </seg>
-                        <seg>auf </seg>
-                        <seg>einseitiger </seg>
-                        <seg>oder </seg>
-                        <seg>auf </seg>
-                        <seg>gegenseitiger </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>Anpassung </seg>
-                        <seg>basieren </seg>
-                        <punct>. </punct>
-                    </textSeq>
- </line>
-                <openPar>¶ </openPar>
-                <line>
-                    <textSeq>
-                        <seg>Noch </seg>
-                        <seg>beziehungsreicher </seg>
-                        <seg>kann </seg>
-                        <seg>die </seg>
-                        <seg>Ausdeutung </seg>
-                        <seg>des </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>constructiven </seg>
-                        <seg>1 </seg>
-                        <seg>Vorganges </seg>
-                        <seg>werden </seg>
-                        <punct>, </punct>
-                        <seg>wenn </seg>
-                        <seg>ich </seg>
-                        <seg>die </seg>
-                        <seg>Grade </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>auf </seg>
-                        <seg>Grund </seg>
-                        <seg>ihrer </seg>
-                        <seg>spontanen </seg>
-                        <seg>Aktivität </seg>
-                        <seg>männlich </seg>
-                        <seg>nenne </seg>
-                        <punct>, </punct>
-                        <seg>den </seg>
-                        <seg>in </seg>
-                        <seg>sich </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>ruhenden </seg>
-                        <seg>Kreis </seg>
-                        <seg>dagegen </seg>
-                        <seg>als </seg>
-                        <seg>weiblich </seg>
-                        <seg>bezeichne </seg>
-                        <punct>. </punct>
-                    </textSeq>
- 
- </line>
-            </mainZone>
-            <graphZoneFig>[FIGURE ( <figId>78 _ 1 </figId>)] 
- 
- </graphZoneFig>
-        </page>
-        <apparatoFigure>=====
- <apparatoFigureItem>
-                <figId>78 _ 1 </figId>: <textinfig>( <line_app>
-                        <textSeqinfig>
-                            <seginfig>fig </seginfig>
-                            <punctinfig>. </punctinfig>
-                            <seginfig>12 </seginfig>
-                        </textSeqinfig>
-                    </line_app>) </textinfig>
- </apparatoFigureItem>===== </apparatoFigure>
     </div>
     <div n="103">
         <page>
             <facsimile>[fac <num>83143 </num>] 
  </facsimile>
             <numbZone>[[ <num>100 </num>] ] 
- 
  </numbZone>
-            <mainZone>
-                <openPar>¶ </openPar>
-                <line>
-                    <textSeq>
-                        <seg>Receptiv </seg>
-                        <seg>modifizierte </seg>
-                        <seg>Funktion </seg>
-                        <punct>: </punct>
-                        <seg>Das </seg>
-                        <seg>Auge </seg>
-                    </textSeq>
- </line>
-            </mainZone>
-            <graphZoneFig>[FIGURE ( <figId>100 _ 1 </figId>)] 
- </graphZoneFig>
-            <mainZone>
-                <line>
-                    <textSeq>
-                        <seg>des </seg>
-                        <seg>Aufnehmenden </seg>
-                    </textSeq>
-                    <operation>
-                        <deletion>-{ <textSeq>
-                                <seg>springt </seg>
-                            </textSeq>} </deletion>
-                    </operation>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>erfasst </seg>
-                        <seg>gleich </seg>
-                        <seg>die </seg>
-                        <seg>saftigste </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>Stelle </seg>
-                        <seg>der </seg>
-                        <seg>Weide </seg>
-                        <seg>Nr </seg>
-                        <punct>. </punct>
-                        <seg>1 </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>vergleicht </seg>
-                        <seg>damit </seg>
-                        <seg>Nr </seg>
-                        <punct>. </punct>
-                        <seg>2 </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>vergleicht </seg>
-                        <seg>damit </seg>
-                        <seg>Nr </seg>
-                        <punct>. </punct>
-                        <seg>3 </seg>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>u </seg>
-                        <punct>. </punct>
-                        <seg>s </seg>
-                        <punct>. </punct>
-                        <seg>w </seg>
-                        <punct>. </punct>
-                        <punct>( </punct>
-                        <seg>fig </seg>
-                        <punct>. </punct>
-                        <seg>22 </seg>
-                        <punct>) </punct>
-                    </textSeq>
- </line>
-                <line>
-                    <textSeq>
-                        <seg>Basis </seg>
-                        <seg>unten </seg>
-                    </textSeq>
- 
- 
- </line>
-            </mainZone>
-            <graphZoneFig>[FIGURE ( <figId>100 _ 2 </figId>)] 
- </graphZoneFig>
-            <graphZoneFig>[FIGURE ( <figId>100 _ 3 </figId>)] 
- </graphZoneFig>
-            <graphZoneFig>[FIGURE ( <figId>100 _ 4 </figId>)] 
- </graphZoneFig>
-            <graphZoneFig>[FIGURE ( <figId>100 _ 5 </figId>)] 
- </graphZoneFig>
-            <graphZoneFig>[FIGURE ( <figId>100 _ 6 </figId>)] 
- </graphZoneFig>
-            <graphZoneFig>[FIGURE ( <figId>100 _ 7 </figId>)] 
- </graphZoneFig>
-            <graphZoneFig>[FIGURE ( <figId>100 _ 8 </figId>)] </graphZoneFig>
         </page>
     </div>
 </annotations>
