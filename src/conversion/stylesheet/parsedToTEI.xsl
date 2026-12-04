@@ -852,7 +852,100 @@
       <xsl:apply-templates select="following::tei:w[@part = 'F'][1]/node()" mode="edition"/>
     </w>
   </xsl:template>
+
   <xsl:template match="tei:w[@part = 'F']" mode="edition"/>
+
+  <!-- Critical edition: join words split across an explicit <lb/>
+       in marginal labels and figure captions. -->
+  <xsl:template
+    match="tei:w[
+        ancestor::tei:label
+        or ancestor::tei:figDesc
+        or (ancestor::tei:head and ancestor::tei:figure)
+      ][matches(normalize-space(.), '\p{L}-$')]
+      [following-sibling::*[1][self::tei:lb]]
+      [following-sibling::*[2][self::tei:w[matches(normalize-space(.), '^\p{Ll}')]]]"
+    mode="edition">
+
+    <xsl:variable name="first"
+      select="replace(normalize-space(.), '\s*-$', '')"/>
+
+    <xsl:variable name="second"
+      select="normalize-space(following-sibling::*[2][self::tei:w])"/>
+
+    <xsl:choose>
+      <!-- Preserve compounds explicitly listed as hard hyphens. -->
+      <xsl:when test="concat($first, '-+', $second) = $hard-hyphens">
+        <xsl:copy>
+          <xsl:apply-templates select="@* | node()" mode="edition"/>
+        </xsl:copy>
+      </xsl:when>
+
+      <!-- Otherwise, merge both halves into one word. -->
+      <xsl:otherwise>
+        <w>
+          <xsl:copy-of select="@*"/>
+          <xsl:value-of select="$first"/>
+          <xsl:apply-templates
+            select="following-sibling::*[2][self::tei:w]/node()"
+            mode="edition"/>
+        </w>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
+
+  <!-- Critical edition: suppress the second half of a merged word. -->
+  <xsl:template
+    match="tei:w[
+        ancestor::tei:label
+        or ancestor::tei:figDesc
+        or (ancestor::tei:head and ancestor::tei:figure)
+      ][preceding-sibling::*[1][self::tei:lb]]
+      [preceding-sibling::*[2][self::tei:w[matches(normalize-space(.), '\p{L}-$')]]]"
+    mode="edition">
+
+    <xsl:variable name="first"
+      select="replace(
+          normalize-space(preceding-sibling::*[2][self::tei:w]),
+          '\s*-$',
+          ''
+        )"/>
+
+    <xsl:variable name="second" select="normalize-space(.)"/>
+
+    <xsl:if test="concat($first, '-+', $second) = $hard-hyphens">
+      <xsl:copy>
+        <xsl:apply-templates select="@* | node()" mode="edition"/>
+      </xsl:copy>
+    </xsl:if>
+  </xsl:template>
+
+
+  <!-- Critical edition: remove the line break only when the two words are merged. -->
+  <xsl:template
+match="tei:lb[
+        ancestor::tei:label
+        or ancestor::tei:figDesc
+        or (ancestor::tei:head and ancestor::tei:figure)
+      ][preceding-sibling::*[1][self::tei:w[matches(normalize-space(.), '\p{L}-$')]]]
+      [following-sibling::*[1][self::tei:w[matches(normalize-space(.), '^\p{Ll}')]]]"
+    mode="edition">
+
+    <xsl:variable name="first" select="replace(normalize-space(preceding-sibling::*[1][self::tei:w]), '\s*-$', '')"/>
+    <xsl:variable name="second" select="normalize-space(following-sibling::*[1][self::tei:w])"/>
+
+    <xsl:if test="concat($first, '-+', $second) = $hard-hyphens">
+      <xsl:copy>
+        <xsl:apply-templates select="@* | node()" mode="edition"/>
+      </xsl:copy>
+    </xsl:if>
+  </xsl:template>
+
+  <!-- Critical edition: remove authorial word-break hyphens, including in figure captions. -->
+  <xsl:template match="tei:w//text()" mode="edition">
+    <xsl:value-of select="replace(., '(\p{L})-(\p{Ll})', '$1$2')"/>
+  </xsl:template>
 
   <!-- Critical edition: the physical lines dissolve into the running text of their <ab>.
        Only counted <l> reach this point (margin/note lines were already turned into <lb/>
